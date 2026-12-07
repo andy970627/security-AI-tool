@@ -2,34 +2,42 @@
 
 ## 目的 / Goal
 
-在每個賽事**報名截止前一週、每天**寄信提醒收件人 **jerry940197@gmail.com**，避免錯過報名。
+在每個賽事**報名截止前 7、3、1 天**各寄一封提醒信給 **jerry940197@gmail.com**，避免錯過報名。
 
-## 運作方式 / How it works
+## 為什麼用 Google Apps Script（不是平台排程）
 
-| 項目 | 設定 |
-|---|---|
-| **資料來源** | [`competitions.md`](competitions.md) 的「報名截止」欄 |
-| **觸發** | 每日排程檢查：若有賽事距截止 ≤ 7 天，當天寄一封提醒 |
-| **收件人** | jerry940197@gmail.com |
-| **內容** | 賽事名稱、剩餘天數、報名連結（**僅公開資訊，不含個資**） |
+> 本專案所在的雲端 Claude 環境，這個**組織不允許排程任務使用 Gmail 等連接器**，因此無法由 Claude 排程自動寄信（實測：建立排程時被擋）。
 
-## 寄信方式（待使用者選定）/ Delivery mode — TBD
+最可靠的替代、也是正解：用 **Google Apps Script**——跑在你**自己的 Google 帳號**上，Google 的伺服器每天自動執行，完全不依賴 Claude 對話是否開著。腳本見 [`reminder-appsscript.gs`](reminder-appsscript.gs)。
 
-啟用前需使用者決定（與既有「只建草稿、本人寄出」規則有關）：
+## 設定（一次性，約 3 分鐘）/ Setup
 
-1. **自動寄出**：排程直接透過 Gmail 連接器寄給 Jerry。
-2. **建草稿**：排程建立 Gmail 草稿，由你本人按寄出。
-3. **寄給你本人**（andy），你再轉給 Jerry。
+1. 用 **andy 的 Google 帳號**開 [script.google.com](https://script.google.com/) → 新增專案。
+2. 把 [`reminder-appsscript.gs`](reminder-appsscript.gs) 的內容整段貼進去、存檔。
+3. （可先測）把 `sendTestToSelf()` 裡的 `you@gmail.com` 改成你的信箱，手動執行一次，確認會收到測試信、並完成授權。
+4. 官網公布報名日期後，編輯腳本最上面的 `COMPETITIONS` 陣列（填「名稱／截止日 `YYYY-MM-DD`／連結」）。
+5. 左側 ⏰「觸發條件 Triggers」→ 新增 → 函式選 `checkReminders`、事件來源「時間驅動」、類型「日計時器」，選一個時段（建議早上 8–9 點）。
+6. 第一次執行會要求授權寄信，允許即可。完成。
+
+## 運作 / How it works
+
+- 每天自動檢查 `COMPETITIONS` 清單；哪個賽事距截止**剛好 7 / 3 / 1 天**，就寄一封提醒給 Jerry。
+- 清單為空、或當天沒有符合的賽事，就不寄。
+- 寄件者＝你的 Google 帳號；收件人＝jerry940197@gmail.com；內容只含公開賽事資訊。
 
 ## 現況 / Status
 
-- ⏳ **尚未啟用。** 截稿時（2026-12）多數賽事 2027 場次報名日期**未公布**，`competitions.md` 的「報名截止」多為「待公布」，排程無可觸發的日期。
-- 待使用者選定寄信方式 + 填入實際截止日後，才建立每日排程。
+- ⏳ **COMPETITIONS 目前為空**：2027 各賽報名日期多未公布（見 [`competitions.md`](competitions.md)）。官網公布後把日期填進陣列即可，不必改其他地方。
+- 提醒頻率：截止前 **7 / 3 / 1 天** 各一封（可在腳本 `REMIND_DAYS` 調整）。
 
-## 維護 / Maintenance
+## 資料一致 / Keep in sync
 
-1. 官網公布報名日期 → 填進 [`competitions.md`](competitions.md) 的「報名截止」欄（格式 `YYYY-MM-DD`）。
-2. 系統即會在該日前 7 天開始、每天提醒，直到截止當日。
-3. 賽事結束／報名截止後，該列可標記為已過或移除。
+- [`competitions.md`](competitions.md) 是**人類可讀**的賽事總表；`reminder-appsscript.gs` 的 `COMPETITIONS` 是**給腳本用**的那份。兩邊的截止日請保持一致。
+- 想手機上好改日期：可把清單改成讀 Google Sheet（要的話叫 Claude 幫你改腳本）。
 
-> 寄信給第三方屬對外動作，只發送公開的賽事資訊與官網連結。
+## 其他方式 / Alternatives
+
+- **只提醒你自己**：把截止日放進 Google Calendar／Todoist，設多個提醒。
+- **請 Claude 代勞（非自動）**：你跟 Claude 聊天時，給它某個截止日，它可當場幫你建 Gmail 草稿或加到行事曆。
+
+> 寄信給第三方屬對外動作；本系統只發送公開的賽事資訊與官網連結，不含個資。
