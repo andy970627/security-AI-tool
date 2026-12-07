@@ -1,7 +1,7 @@
 # 能力覆蓋矩陣 / Capability Matrix
 
 > 這份庫「涵蓋到哪、還缺什麼」的全景圖。狀態：✅ 已有專檔｜🟡 概覽/片段｜⏳ 規劃中（Batch 2）。
-> 最後更新：2026-12-07（Batch 6 GRC、法規與人）。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
+> 最後更新：2026-12-07（Batch 7 冷門延伸，缺口全數補齊）。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
 
 ## 一、既有核心能力（本任務前已建）
 
@@ -79,9 +79,9 @@
 | 工具專家角色（選型、完整性驗證、維護） | ✅ | [`roles/tool-specialist.md`](roles/tool-specialist.md) ＋ `sec-tool-specialist` | 全部 |
 | 法規合規角色（資安法 2025-12-01 施行版、個資法 2025 修正、刑法） | ✅ | [`roles/compliance-officer.md`](roles/compliance-officer.md) ＋ `sec-compliance-officer` | — |
 
-## 五、後續批次規劃中（⏳）
+## 五、規劃清單狀態（全數完成 ✅）
 
-> Batch 2–6 已把規劃清單全部建檔，目前無待建項目。僅餘第 7 批「冷門延伸」（形式化驗證、太空/衛星、遊戲反作弊、OSINT 深化），視需要補。
+> 盤點時列出的待建缺口，Batch 2–7 已全部建檔，無剩餘 ⏳ 項目。
 
 ## 六、Batch 2 攻擊面補洞新增（✅）
 
@@ -166,6 +166,17 @@
 | 資訊操作/認知作戰分析（FIMI） | ✅ | [`blue-team/influence-ops.md`](blue-team/influence-ops.md) | Adversarial Behaviours |
 | 滲透報告範本（CVSS v4.0） | ✅ | [`sop/report-template.md`](sop/report-template.md) | — |
 | 證照與學習路線 | ✅ | [`exams/cert-roadmap.md`](exams/cert-roadmap.md) | — |
+
+## 十一、Batch 7 冷門延伸新增（✅）
+
+> 對照 CyBOK v1.1 的 Formal Methods for Security、Cyber-Physical、Physical Layer 等，補齊長尾領域。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| 形式化方法與驗證 | ✅ | [`references/formal-methods.md`](references/formal-methods.md) | Formal Methods for Security |
+| 太空與衛星安全（GNSS/SatCom） | ✅ | [`tools/space-satellite.md`](tools/space-satellite.md) | Cyber-Physical / Physical Layer |
+| 遊戲安全與反作弊 | ✅ | [`tools/game-security.md`](tools/game-security.md) | Software Security |
+| OSINT 深化（SOCMINT/地理定位/影像鑑識） | ✅ | [`tools/osint.md`](tools/osint.md)（深化節） | Security Operations |
 
 ## 怎麼讀這張表 / How to use
 - 要備某個賽：看「競賽對應」欄挑檔。神盾盃特別補 AI/LLM 與 OT/ICS。

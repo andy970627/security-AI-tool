@@ -23,6 +23,8 @@
 | 🪟 OS 內部機制 | [`os-internals.md`](os-internals.md) | Windows 內部、macOS 安全 |
 | 📡 電信/行動網路 | [`telecom-5g.md`](telecom-5g.md) | SS7/5G、srsRAN/Open5GS（限實驗網） |
 | 🚗 車用安全 | [`automotive.md`](automotive.md) | CAN/UDS、can-utils、ICSim（限自有/模擬） |
+| 🛰️ 太空/衛星 | [`space-satellite.md`](space-satellite.md) | GNSS、SatDump（被動接收/實驗） |
+| 🎮 遊戲安全/反作弊 | [`game-security.md`](game-security.md) | 記憶體、反作弊設計（限自有遊戲） |
 
 > 這裡是**工具參考**；「遇到狀況先做什麼」的流程在 [`../sop/`](../sop/)。
 > 現代攻擊面（雲端、容器/K8s、API、AI/LLM）見 [`../cloud/`](../cloud/) 與 [`../appsec/`](../appsec/)。

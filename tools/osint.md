@@ -52,3 +52,23 @@ OSINT（Open-Source Intelligence，公開來源情報）＝從公開管道蒐集
 
 - [OSINT Framework](https://osintframework.com/)
 - [IntelTechniques（Michael Bazzell）](https://inteltechniques.com/)
+
+## 深化：SOCMINT / 地理定位 / 影像鑑識 / Deepening
+
+> 進階 OSINT 技法。被動蒐集公開資訊合法，但注意個資與平台條款（見 [`../compliance/taiwan-law.md`](../compliance/taiwan-law.md)、[`../compliance/privacy-engineering.md`](../compliance/privacy-engineering.md)）。
+
+| 面向 | 技法 | 工具 |
+|---|---|---|
+| **SOCMINT**（社群情報） | 跨平台帳號關聯、貼文時序/語言分析、網絡圖 | Sherlock、Maltego、社群 API |
+| **地理定位 Geolocation** | 由照片背景（招牌/建築/植被/陰影）反推地點 | 影像反搜、街景比對、太陽方位 |
+| **影像/影片鑑識** | EXIF、竄改/AI 生成偵測、反搜找原始出處 | ExifTool、反向圖搜、FotoForensics |
+| **自我曝險** | 對自己做一次，看攻擊者開局能拿到什麼（接 [`opsec.md`](opsec.md)） | 全套被動蒐集 |
+
+```
+地理定位思路（練習/調查）：
+1. 拆解影像可見線索：文字(語言/招牌)、交通(車牌/標誌)、自然(植被/地形)
+2. 比對：影像反搜、地圖/街景、已知地標資料庫
+3. 驗證：用陰影方位推緯度/時間、交叉多個線索收斂
+```
+
+> 練習管道：**GeoGuessr**（地理定位）、Trace Labs（OSINT CTF，尋人公益）、各 OSINT 挑戰。
