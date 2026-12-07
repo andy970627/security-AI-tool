@@ -11,7 +11,7 @@
 | 🔴 紅隊 Red Team | 在 RoE 內模擬攻擊者，證明風險 | [`red-team.md`](red-team.md) | `sec-red-team` |
 | 🔵 藍隊 Blue Team | 偵測、分流、事件回應、強化 | [`blue-team.md`](blue-team.md) | `sec-blue-team` |
 | 🟣 紫隊 Purple Team | 紅藍逐步對帳，產出偵測缺口與改善清單 | [`purple-team.md`](purple-team.md) | `sec-purple-team` |
-| 🔬 逆向/漏洞研究 | 逆向程式、找漏洞根因、寫實驗室 PoC | （第 2 批） | — |
+| 🔬 逆向/漏洞研究 | 逆向程式、找漏洞根因、寫實驗室 PoC | [`re-researcher.md`](re-researcher.md)（練習：[`../labs/re/`](../labs/re/)） | `sec-re-researcher` |
 | 🧰 工具專家 | 環境、工具選型、版本與維護狀態 | （第 2 批） | — |
 | ⚖️ 法規合規 | 台灣法規、ISO 27001、揭露流程把關 | （第 2 批） | — |
 

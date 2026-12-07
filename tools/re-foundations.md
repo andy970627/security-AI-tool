@@ -58,6 +58,8 @@ checksec --file=./target     # pwntools 內含；看 NX/Canary/PIE/RELRO
 | **maxkersten.nl** | 免費惡意程式二進位分析課（含 Ghidra 自動化、報告） | [binary-analysis-course](https://maxkersten.nl/binary-analysis-course/) | 惡意分析取向 |
 | **OALabs** | 實戰惡意程式 RE（IDA/WinDbg、解殼、C2 設定萃取） | [openanalysis.net](https://www.openanalysis.net/) | 惡意分析取向 |
 
+> 動手練：本庫自製 8 題見 [`../labs/re/`](../labs/re/)，外部進階路線見 [`../labs/re/ladder.md`](../labs/re/ladder.md)。
+
 ## 三、建議路線 / Suggested path
 
 ```

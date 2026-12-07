@@ -74,7 +74,8 @@
 | 紅隊角色 | ✅ | [`roles/red-team.md`](roles/red-team.md) ＋ `sec-red-team` | Hack the Tainan、攻防賽 |
 | 藍隊角色 | ✅ | [`roles/blue-team.md`](roles/blue-team.md) ＋ `sec-blue-team` | HITCON Cyber Range |
 | 紫隊角色（對帳、缺口清單） | ✅ | [`roles/purple-team.md`](roles/purple-team.md) ＋ `sec-purple-team` | 攻防賽 |
-| 逆向/漏洞研究角色 | ⏳ | `roles/re-researcher.md` | 第 2 批 |
+| 逆向/漏洞研究角色 | ✅ | [`roles/re-researcher.md`](roles/re-researcher.md) ＋ `sec-re-researcher` | CTF Reverse/Pwn、漏洞研究 |
+| 逆向實務練習（8 題自製＋進階路線） | ✅ | [`labs/re/`](labs/re/) | CTF Reverse |
 | 工具專家角色 | ⏳ | `roles/tool-specialist.md` | 第 2 批 |
 | 法規合規角色（資安法/個資法/刑法） | ⏳ | `roles/compliance-officer.md` | 第 2 批 |
 
