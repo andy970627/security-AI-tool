@@ -1,0 +1,31 @@
+# 工具清單 / Tools
+
+按用途分類的常用資安工具。**工具是中性的，合不合法看你對誰用、有沒有授權**（見 [`../DISCLAIMER.md`](../DISCLAIMER.md)）。
+
+| 分類 | 檔案 | 內容 |
+|---|---|---|
+| 🖥️ 虛擬機 / 環境 | [`virtualization.md`](virtualization.md) | VMware、VirtualBox、Docker、Kali、Parrot、FLARE-VM、REMnux |
+| 🔬 逆向工程 | [`reverse-engineering.md`](reverse-engineering.md) | 反編譯、除錯、各平台逆向工具 |
+| 🌐 Web 分析 | [`web-analysis.md`](web-analysis.md) | 攔截代理、掃描、偵查、指紋 |
+| 💉 注入攻擊 | [`injection.md`](injection.md) | SQLi、命令注入、樣板注入等（限授權） |
+| 📡 封包 / 網路 | [`network-packet.md`](network-packet.md) | 抓包、分析、中間人（限自有網路） |
+| 🕶️ 隱藏 IP / 匿名 | [`anonymity.md`](anonymity.md) | Tor、proxychains、VPN（合法用途） |
+
+> 這裡是**工具參考**；「遇到狀況先做什麼」的流程在 [`../sop/`](../sop/)。
+
+## 一次裝好 / Base install
+
+多數工具在攻擊發行版裡預裝：
+
+```bash
+# Kali / Parrot 已內含大部分；補裝範例：
+sudo apt update && sudo apt install -y \
+  nmap wireshark burpsuite sqlmap ffuf gobuster \
+  gdb radare2 binwalk exiftool proxychains4 tor
+python3 -m pip install pwntools scapy
+```
+
+## 深入 / Go deeper
+
+- [enaqx / awesome-pentest](https://github.com/enaqx/awesome-pentest)
+- [Hack-with-Github / Awesome-Hacking](https://github.com/Hack-with-Github/Awesome-Hacking)
