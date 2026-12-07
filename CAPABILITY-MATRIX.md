@@ -1,7 +1,7 @@
 # 能力覆蓋矩陣 / Capability Matrix
 
 > 這份庫「涵蓋到哪、還缺什麼」的全景圖。狀態：✅ 已有專檔｜🟡 概覽/片段｜⏳ 規劃中（Batch 2）。
-> 最後更新：2026-12-07。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
+> 最後更新：2026-12-07（Batch 2 攻擊面補洞）。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
 
 ## 一、既有核心能力（本任務前已建）
 
@@ -79,7 +79,7 @@
 | 工具專家角色（選型、完整性驗證、維護） | ✅ | [`roles/tool-specialist.md`](roles/tool-specialist.md) ＋ `sec-tool-specialist` | 全部 |
 | 法規合規角色（資安法 2025-12-01 施行版、個資法 2025 修正、刑法） | ✅ | [`roles/compliance-officer.md`](roles/compliance-officer.md) ＋ `sec-compliance-officer` | — |
 
-## 五、Batch 2 規劃中（⏳，尚未建檔）
+## 五、後續批次規劃中（⏳，尚未建檔）
 
 | 能力 | 狀態 | 預定檔案 | 備註 |
 |---|---|---|---|
@@ -87,15 +87,28 @@
 | 行動 App 安全 | ⏳ | `appsec/mobile.md` | MobSF、Frida、jadx |
 | 供應鏈安全 | ⏳ | `appsec/supply-chain.md` | SBOM、Syft/Grype、Sigstore |
 | Web3 / 智能合約 | ⏳ | `appsec/web3.md` | Slither、Foundry |
-| 初始入侵 / 釣魚派送 | ⏳ | `red-team/initial-access.md` | GoPhish、SET、evilginx |
 | AV/EDR 規避 | ⏳ | `red-team/evasion.md` | **僅概念＋偵測，不給繞過配方** |
-| 無線 / Wi-Fi | ⏳ | `tools/wireless.md` | aircrack-ng、hcxdumptool |
 | IoT / 韌體 / RF-SDR | ⏳ | `tools/iot-firmware-rf.md` | binwalk v3、EMBA、RTL-SDR |
 | Fuzzing / 漏洞研究 | ⏳ | `tools/fuzzing.md` | AFL++、libFuzzer、boofuzz |
 | GRC 跨框架對照 | ⏳ | `compliance/framework-crosswalk.md` | CSF2.0/CIS8.1/ISO/資安法 |
 | 證照 / 學習路線 | ⏳ | `exams/cert-roadmap.md` | OSCP+/PNPT/eJPT＋藍隊平台 |
 | 滲透報告範本 | ⏳ | `sop/report-template.md` | CVSS v4.0、SysReptor |
 | 威脅建模 | ⏳ | `sop/threat-modeling.md` | STRIDE、Threat Dragon、pytm |
+
+## 六、Batch 2 攻擊面補洞新增（✅）
+
+> 對照 CyBOK v1.1 的 Physical/Hardware、Network、Web、AAA、Applied Crypto 等領域補齊攻擊面。實作步驟一律限授權或自有環境。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| OPSEC 與溯源/歸因 | ✅ | [`tools/opsec.md`](tools/opsec.md) | Adversarial Behaviours |
+| 初始入侵（社交工程/釣魚/AiTM） | ✅ | [`red-team/initial-access.md`](red-team/initial-access.md) | Malware & Attack Tech |
+| 無線 Wi-Fi | ✅ | [`tools/wireless.md`](tools/wireless.md) | Physical Layer & Telecom |
+| 藍牙 / RF / SDR | ✅ | [`tools/bluetooth-rf-sdr.md`](tools/bluetooth-rf-sdr.md) | Physical Layer & Telecom |
+| 實體安全與 RFID/NFC | ✅ | [`tools/physical-rfid.md`](tools/physical-rfid.md) | Physical Layer |
+| 硬體除錯與側通道 | ✅ | [`tools/hardware-sidechannel.md`](tools/hardware-sidechannel.md) | Hardware Security |
+| Web 進階：身分協定（OAuth/JWT/SAML）＋走私/快取/原型鏈 | ✅ | [`appsec/web-advanced-auth.md`](appsec/web-advanced-auth.md) | Web & Mobile Security |
+| 密碼學實作弱點＋後量子遷移(PQC) | ✅ | [`appsec/crypto-weaknesses.md`](appsec/crypto-weaknesses.md) | Applied Cryptography |
 
 ## 怎麼讀這張表 / How to use
 - 要備某個賽：看「競賽對應」欄挑檔。神盾盃特別補 AI/LLM 與 OT/ICS。
