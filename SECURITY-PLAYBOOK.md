@@ -86,7 +86,8 @@
 紫隊 ────→ 攻擊紀錄 × 告警對帳 ········ roles/purple-team.md
 藍隊 ────→ 守方鏈，補規則與重測 ······ roles/blue-team.md
 逆向研究 ─→ 逆向/分析鏈，產出漏洞或 IOC ···· roles/re-researcher.md（練習 labs/re/）
-工具專家／法規合規 ─→ 第 2 批建置中
+工具專家 ─→ 選型、驗證來源、維護環境 ········ roles/tool-specialist.md
+法規合規 ─→ 授權審查、通報判斷、揭露 ········ roles/compliance-officer.md
 ```
 
 ---

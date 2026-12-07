@@ -35,7 +35,7 @@ This repository is for education, CTF, **authorized** penetration testing, and d
 | 📚 [`references/`](references/) | 一手來源與**國外學術論文**（逆向與漏洞發掘，8 類） |
 | 🏆 [`exams/`](exams/) | 台灣競賽：AIS3、HITCON、金盾獎、神盾盃…＋**知識點/工具對應**＋**報名提醒系統** |
 | 🏋️ [`labs/`](labs/) | **實務練習**：逆向 8 題自製練習（含提示分級、走查、解答腳本）＋外部進階路線 |
-| 🎭 [`roles/`](roles/) | **多角色分工**：指揮官、紅/藍/紫隊、逆向研究角色卡＋交接卡＋RACI，附 Claude Code 子代理（`.claude/agents/`） |
+| 🎭 [`roles/`](roles/) | **多角色分工**：指揮官、紅/藍/紫隊、逆向研究、工具專家、法規合規角色卡＋交接卡＋RACI，附 Claude Code 子代理（`.claude/agents/`） |
 
 > 🧭 **不知道從哪開始？** 頂層決策樹 [`SECURITY-PLAYBOOK.md`](SECURITY-PLAYBOOK.md) 依「我現在要做什麼」把你導到對的 SOP（攻／守／逆向分析三條鏈）。
 
