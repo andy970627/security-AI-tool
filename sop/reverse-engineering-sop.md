@@ -1,6 +1,6 @@
 # 逆向工程 SOP / Reverse Engineering Workflow
 
-拿到一個未知程式（binary / APK / .NET …）時的固定流程。工具見 [`../tools/reverse-engineering.md`](../tools/reverse-engineering.md)，CTF 版見 [`../ctf/reverse.md`](../ctf/reverse.md)。
+拿到一個未知程式（binary / APK / .NET …）時的固定流程。底層基礎見 [`../tools/re-foundations.md`](../tools/re-foundations.md)，工具見 [`../tools/reverse-engineering.md`](../tools/reverse-engineering.md)，CTF 版見 [`../ctf/reverse.md`](../ctf/reverse.md)。**目標若是找漏洞**，讀完本流程接 [`vuln-discovery-from-re-sop.md`](vuln-discovery-from-re-sop.md)；平台特化見 [`android-re-sop.md`](android-re-sop.md)、[`ios-re-sop.md`](ios-re-sop.md)、[`firmware-re-sop.md`](firmware-re-sop.md)。
 
 > 分析可疑/惡意程式一律在**隔離 VM、斷網或 host-only** 環境（見 [`../tools/virtualization.md`](../tools/virtualization.md)），先拍快照。
 
@@ -37,6 +37,19 @@ strings -n 6 sample    # 撈可讀字串（URL、提示、flag 片段）
 
 - CTF：算出正確輸入 / 還原 flag。
 - 惡意分析：寫出行為摘要、IOC（網址、檔案雜湊、registry）、偵測規則（YARA）。
+
+## 6. 進階辨識（把深度拉高）/ Going deeper
+
+反編譯器給的是猜測，要能回到底層驗證（概念見 [`../tools/re-foundations.md`](../tools/re-foundations.md)）：
+
+- **呼叫慣例與引數**：依 ABI（System V / MS x64 / AAPCS64）認出每個引數在哪個暫存器/堆疊位置——這是把「某 sink 的危險引數」接回「可控輸入」的關鍵。
+- **緩解機制**：`checksec --file=./target` 看 NX/Canary/PIE/RELRO；判斷可利用性前先知道開了什麼。
+- **PLT/GOT 與動態連結**：認出對外部函式（libc）的呼叫；GOT 覆寫、延遲繫結都在這。
+- **C++ 結構**：vtable（虛擬函式表）、RTTI、name mangling → 還原類別與多型。
+- **switch 跳表 / 內聯**：最佳化後的樣子；邊界檢查有時被最佳化掉，正是 bug 所在。
+- **結構復原**：對反覆存取的記憶體位移建立 struct，讓反編譯更可讀。
+
+接著要找漏洞，進 [`vuln-discovery-from-re-sop.md`](vuln-discovery-from-re-sop.md)；要用符號執行/fuzzing/污點等技術，見 [`program-analysis-techniques.md`](program-analysis-techniques.md)。
 
 ## 常見卡點 / Gotchas
 

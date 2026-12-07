@@ -1,0 +1,83 @@
+# 整體資安作戰手冊 / Security Playbook（決策樹 master）
+
+> **一張圖找到「現在該走哪條 SOP」。** 這頁只做導航與串接，細節全在各 SOP。能力全景見 [`CAPABILITY-MATRIX.md`](CAPABILITY-MATRIX.md)；合法前提見 [`DISCLAIMER.md`](DISCLAIMER.md)——任何主動對外行為都需**擁有或書面授權**，野外漏洞走 [`compliance/responsible-disclosure.md`](compliance/responsible-disclosure.md)。
+
+## 我現在要做什麼？ / Start here
+
+| 我要… | 走這條 |
+|---|---|
+| 打一場 CTF | [攻方鏈](#攻方鏈--offense) 的對應題型＋[`sop/ctf-playbook.md`](sop/ctf-playbook.md) |
+| 做一次授權滲透測試 | [攻方鏈](#攻方鏈--offense) 全流程 |
+| 逆向一個程式 / app 找漏洞 | [逆向/分析鏈](#逆向分析鏈--reverse--analysis) |
+| 防守 / 被駭後處理 | [守方鏈](#守方鏈--defense) |
+| 驗證自己組織的防線 | [`enterprise/attack-testing.md`](enterprise/attack-testing.md)（紫隊/BAS） |
+| 備某個競賽 | [`exams/knowledge-tool-map.md`](exams/knowledge-tool-map.md) |
+
+---
+
+## 攻方鏈 / Offense（授權滲透 / 紅隊 / CTF 攻防）
+
+方法論總綱見 [`sop/pentest-methodology.md`](sop/pentest-methodology.md)（PTES）；對照 [MITRE ATT&CK](https://attack.mitre.org/)。
+
+```
+0. 授權與範圍（RoE）── 沒授權不做，見 DISCLAIMER
+1. 偵查 Recon ───────→ sop/osint-sop.md、tools/osint.md（被動/公開）
+2. 列舉 Enumeration ─→ red-team/enumeration.md（服務/版本/帳號）
+3. 找破口 ──────────→ Web: ctf/web.md + sop/web-attack-sop.md
+                       API/雲/容器: appsec/、cloud/
+                       二進位/app 漏洞: 逆向/分析鏈 ↓
+4. 利用 Exploit ────→ ctf/pwn.md（記憶體利用）、tools/injection.md
+5. 提權 PrivEsc ────→ red-team/privilege-escalation.md
+6. 橫向 Lateral ────→ red-team/lateral-movement.md（pivoting）
+                       AD: red-team/active-directory.md
+                       憑證: red-team/credential-attacks.md
+7. 後滲透 / C2 ─────→ red-team/c2-post-exploitation.md
+8. 報告 Report ────→ sop/pentest-methodology.md 的報告段（CVSS、修補建議）
+```
+
+---
+
+## 守方鏈 / Defense（藍隊 / 事件回應）
+
+企業縱深防禦總覽見 [`enterprise/defense.md`](enterprise/defense.md)；藍隊基礎見 [`blue-team/README.md`](blue-team/README.md)。
+
+```
+1. 預防/強化 ──────→ enterprise/defense.md、compliance/（ISO27001/CVE 管理）
+2. 偵測/獵捕 ──────→ blue-team/threat-hunting.md（Sigma/ATT&CK/Atomic）
+3. 分流判斷 ──────→ blue-team/README.md（SIEM/EDR 告警）
+4. 事件回應 IR ───→ sop/dfir-sop.md + blue-team/dfir.md（NIST 800-61）
+5. 惡意程式分析 ──→ blue-team/malware-analysis.md + sop/malware-analysis-sop.md
+6. 情資/修補 ─────→ compliance/cve-vulnerability-mgmt.md、blue-team(CTI/MISP)
+```
+
+---
+
+## 逆向/分析鏈 / Reverse & Analysis
+
+先打地基，再按目標類型取得/載入，最後走漏洞發掘管線。
+
+```
+地基 ─────────────→ tools/re-foundations.md（架構/呼叫慣例/記憶體/緩解）
+通用流程 ─────────→ sop/reverse-engineering-sop.md（triage→靜態→動態→重建）
+依目標類型取得：
+  原生 ELF/PE ────→ 直接
+  Android ────────→ sop/android-re-sop.md
+  iOS ────────────→ sop/ios-re-sop.md
+  韌體/IoT ───────→ sop/firmware-re-sop.md（工控另見 tools/ot-ics.md）
+  惡意程式 ───────→ sop/malware-analysis-sop.md
+找漏洞 capstone ──→ sop/vuln-discovery-from-re-sop.md
+                    （攻擊面→危險 sink→污點→可達→實驗室 PoC→揭露）
+技術工具箱 ───────→ sop/program-analysis-techniques.md
+                    （污點/符號執行/fuzzing/相似度/模擬/LLM 輔助）
+論文依據 ─────────→ references/re-papers.md
+```
+
+---
+
+## 貫穿全程的原則 / Cross-cutting
+
+- **合法第一**：主動對外動作前確認擁有或書面授權；野外漏洞 → [負責任揭露](compliance/responsible-disclosure.md)。
+- **先流程、後工具**：卡住時回來看這張圖與對應 SOP，別亂試工具。
+- **留紀錄**：指令、時間、結果——給報告與藍隊對帳用。
+- **實驗室隔離**：惡意樣本與高風險操作一律在隔離 VM，見 [`tools/virtualization.md`](tools/virtualization.md)。
+- **能力現況**：哪些已建、哪些待補，見 [`CAPABILITY-MATRIX.md`](CAPABILITY-MATRIX.md)。

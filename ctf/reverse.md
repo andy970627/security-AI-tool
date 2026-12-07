@@ -2,6 +2,8 @@
 
 拆解程式（通常沒原始碼），搞懂它的邏輯——例如它怎麼驗證密碼，反推出正確輸入。完整流程見 [`../sop/reverse-engineering-sop.md`](../sop/reverse-engineering-sop.md)。
 
+> 想把深度拉高（看懂底層、對 app/binary 找漏洞點）：底層基礎與學習梯見 [`../tools/re-foundations.md`](../tools/re-foundations.md)；從逆向找漏洞的管線見 [`../sop/vuln-discovery-from-re-sop.md`](../sop/vuln-discovery-from-re-sop.md)；工具全表見 [`../tools/reverse-engineering.md`](../tools/reverse-engineering.md)。
+
 ## 常見題型 / Common tasks
 
 - 找出通過檢查的**正確輸入 / 序號**（crackme）
@@ -17,10 +19,10 @@
 | **Ghidra** | 免費反編譯神器（NSA 開源） | [ghidra-sre.org](https://ghidra-sre.org/) |
 | **IDA Free** | 業界標準反組譯/反編譯 | [hex-rays](https://hex-rays.com/ida-free/) |
 | **radare2 / rizin + Cutter** | 開源逆向框架 + GUI | [r2](https://github.com/radareorg/radare2) · [rizin](https://rizin.re/) · [Cutter](https://cutter.re/) |
-| **Binary Ninja** | 現代反編譯（付費，有試用） | [binary.ninja](https://binary.ninja/) |
+| **Binary Ninja** | 現代反編譯（付費；v4.0+ 有免費非商用版） | [binary.ninja](https://binary.ninja/) · [free](https://binary.ninja/free/) |
 | **x64dbg** | Windows 動態除錯 | [x64dbg.com](https://x64dbg.com/) |
 | **gdb + pwndbg** | Linux 動態除錯 | [pwndbg](https://github.com/pwndbg/pwndbg) |
-| **dnSpy / ILSpy** | .NET 反編譯 | [dnSpy](https://github.com/dnSpy/dnSpy) |
+| **dnSpyEx / ILSpy** | .NET 反編譯（原 dnSpy 已封存，改用維護中的 dnSpyEx） | [dnSpyEx](https://github.com/dnSpyEx/dnSpy) · [ILSpy](https://github.com/icsharpcode/ILSpy) |
 | **JADX** | Android APK 反編譯 | [github](https://github.com/skylot/jadx) |
 | **angr** | 符號執行，自動解約束 | [github](https://github.com/angr/angr) |
 | **frida** | 動態插樁 / hook | [frida.re](https://frida.re/) |

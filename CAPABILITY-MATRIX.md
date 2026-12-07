@@ -47,7 +47,23 @@
 | OT / ICS / SCADA | ✅ | [`tools/ot-ics.md`](tools/ot-ics.md) ＋ [`sop/ot-ics-sop.md`](sop/ot-ics-sop.md) | **神盾盃 國防/關基** |
 | OSINT（整併） | ✅ | [`tools/osint.md`](tools/osint.md) ＋ [`sop/osint-sop.md`](sop/osint-sop.md) | CTF Misc |
 
-## 三、Batch 2 規劃中（⏳，尚未建檔）
+## 三、逆向深化新增（RE deepening、✅）
+
+> 把逆向從「CTF 解題」拉到「理解底層 code、對各種 app 找漏洞點」。原 CTF Reverse／逆向工具兩列仍 ✅，以下為新增深度能力。
+
+| 能力 | 狀態 | 檔案 | 競賽對應 |
+|---|---|---|---|
+| 低階基礎＋學習梯（架構/ABI/記憶體/緩解） | ✅ | [`tools/re-foundations.md`](tools/re-foundations.md) | CTF Reverse/Pwn |
+| 從逆向找漏洞（capstone 管線） | ✅ | [`sop/vuln-discovery-from-re-sop.md`](sop/vuln-discovery-from-re-sop.md) | CTF Pwn、漏洞研究 |
+| 程式分析技術（污點/符號/fuzzing/相似度/LLM） | ✅ | [`sop/program-analysis-techniques.md`](sop/program-analysis-techniques.md) | CTF Pwn、漏洞研究 |
+| Android App 逆向 | ✅ | [`sop/android-re-sop.md`](sop/android-re-sop.md) | 行動安全 |
+| iOS App 逆向 | ✅ | [`sop/ios-re-sop.md`](sop/ios-re-sop.md) | 行動安全 |
+| 韌體 / IoT 逆向 | ✅ | [`sop/firmware-re-sop.md`](sop/firmware-re-sop.md) | **神盾盃 國防/關基**、IoT |
+| 逆向強化 SOP（原生加深） | ✅ | [`sop/reverse-engineering-sop.md`](sop/reverse-engineering-sop.md) | 全部 |
+| 逆向/漏洞研究論文庫 | ✅ | [`references/re-papers.md`](references/re-papers.md) | 研究 |
+| 頂層決策樹（整體資安 SOP） | ✅ | [`SECURITY-PLAYBOOK.md`](SECURITY-PLAYBOOK.md) | 全部 |
+
+## 四、Batch 2 規劃中（⏳，尚未建檔）
 
 | 能力 | 狀態 | 預定檔案 | 備註 |
 |---|---|---|---|

@@ -29,10 +29,13 @@ This repository is for education, CTF, **authorized** penetration testing, and d
 | 🏢 [`enterprise/`](enterprise/) | **企業攻防**：防禦機制（SOC/EDR/SIEM/Zero Trust）＋攻擊測試（紅/紫隊、BAS、Bug Bounty） |
 | ☁️ [`cloud/`](cloud/) | **雲端**：IAM/組態稽核（Prowler/ScoutSuite）、容器與 Kubernetes |
 | 🧪 [`appsec/`](appsec/) | **應用安全**：AI/LLM（對應神盾盃）、API、行動、DevSecOps、供應鏈 |
-| 🧰 [`tools/`](tools/) | 工具清單：虛擬機、逆向、Web 分析、注入、封包、匿名/隱藏 IP、OT/ICS、OSINT |
-| 📋 [`sop/`](sop/) | 標準流程：逆向 SOP、Web 攻擊 SOP、攔封包 SOP、滲透測試方法論、CTF 解題流程 |
+| 🧰 [`tools/`](tools/) | 工具清單：虛擬機、逆向（含**低階基礎**）、Web 分析、注入、封包、匿名/隱藏 IP、OT/ICS、OSINT |
+| 📋 [`sop/`](sop/) | 標準流程：逆向 SOP、**找漏洞/各平台 RE/程式分析**、Web 攻擊、攔封包、滲透方法論、DFIR、CTF 流程 |
 | 📜 [`compliance/`](compliance/) | ISO 27001 對照、CVE 追蹤與漏洞管理、負責任揭露流程 |
+| 📚 [`references/`](references/) | 一手來源與**國外學術論文**（逆向與漏洞發掘，8 類） |
 | 🏆 [`exams/`](exams/) | 台灣競賽：AIS3、HITCON、金盾獎、神盾盃…＋**知識點/工具對應**＋**報名提醒系統** |
+
+> 🧭 **不知道從哪開始？** 頂層決策樹 [`SECURITY-PLAYBOOK.md`](SECURITY-PLAYBOOK.md) 依「我現在要做什麼」把你導到對的 SOP（攻／守／逆向分析三條鏈）。
 
 ---
 
@@ -43,6 +46,10 @@ This repository is for education, CTF, **authorized** penetration testing, and d
 | 打某類 CTF 題 | [`ctf/`](ctf/) 對應題型 + [`sop/ctf-playbook.md`](sop/ctf-playbook.md) |
 | 做一次授權滲透測試 | [`sop/pentest-methodology.md`](sop/pentest-methodology.md) + [`tools/`](tools/) + [`red-team/`](red-team/) |
 | 分析可疑程式（逆向） | [`sop/reverse-engineering-sop.md`](sop/reverse-engineering-sop.md) + [`tools/reverse-engineering.md`](tools/reverse-engineering.md) + [`tools/virtualization.md`](tools/virtualization.md) |
+| 打底層基礎（架構/ABI/記憶體/緩解） | [`tools/re-foundations.md`](tools/re-foundations.md) |
+| 對 app/binary 找漏洞點（capstone） | [`sop/vuln-discovery-from-re-sop.md`](sop/vuln-discovery-from-re-sop.md) + [`sop/program-analysis-techniques.md`](sop/program-analysis-techniques.md) |
+| 逆 Android / iOS / 韌體 | [`sop/android-re-sop.md`](sop/android-re-sop.md)、[`ios-re-sop.md`](sop/ios-re-sop.md)、[`firmware-re-sop.md`](sop/firmware-re-sop.md) |
+| 找逆向/漏洞研究的論文依據 | [`references/re-papers.md`](references/re-papers.md) |
 | 看懂一段流量 / pcap | [`sop/packet-capture-sop.md`](sop/packet-capture-sop.md) + [`ctf/forensics.md`](ctf/forensics.md) |
 | 防守 / 偵測（藍隊） | [`blue-team/`](blue-team/) + [`enterprise/defense.md`](enterprise/defense.md) |
 | 測自己組織的防線（授權） | [`enterprise/attack-testing.md`](enterprise/attack-testing.md) |

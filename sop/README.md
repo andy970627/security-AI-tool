@@ -2,11 +2,18 @@
 
 SOP（Standard Operating Procedure）= 遇到某類情境時「**先做什麼、再做什麼**」的固定流程。工具會變，流程不太變；先想流程，再挑工具。
 
+> 🧭 不知道該走哪條？先看頂層決策樹 [`../SECURITY-PLAYBOOK.md`](../SECURITY-PLAYBOOK.md)。
+
 | SOP | 檔案 | 用在 |
 |---|---|---|
 | 滲透測試方法論 | [`pentest-methodology.md`](pentest-methodology.md) | 一次完整的授權滲透測試 |
 | Web 攻擊方法 | [`web-attack-sop.md`](web-attack-sop.md) | 測一個 Web 應用 |
 | 逆向工程 SOP | [`reverse-engineering-sop.md`](reverse-engineering-sop.md) | 拿到一個 binary 要逆向 |
+| 從逆向找漏洞 | [`vuln-discovery-from-re-sop.md`](vuln-discovery-from-re-sop.md) | 對 app/binary 找可分析的漏洞點（capstone） |
+| Android App 逆向 | [`android-re-sop.md`](android-re-sop.md) | 逆一個 APK |
+| iOS App 逆向 | [`ios-re-sop.md`](ios-re-sop.md) | 逆一個 iOS App |
+| 韌體逆向 | [`firmware-re-sop.md`](firmware-re-sop.md) | 逆路由器/IoT 韌體 |
+| 程式分析技術 | [`program-analysis-techniques.md`](program-analysis-techniques.md) | 污點/符號執行/fuzzing/diffing/LLM 怎麼選 |
 | 攔封包 SOP | [`packet-capture-sop.md`](packet-capture-sop.md) | 要抓/分析網路流量 |
 | CTF 解題流程 | [`ctf-playbook.md`](ctf-playbook.md) | 比賽當下的節奏與賽後整理 |
 | 事件回應 IR | [`dfir-sop.md`](dfir-sop.md) | 被駭後的查證與善後（NIST 800-61） |
