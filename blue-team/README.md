@@ -57,6 +57,8 @@
 | 欺敵與蜜罐 | [`deception.md`](deception.md) |
 | 勒索復原與備援 BCP/DR | [`ransomware-recovery.md`](ransomware-recovery.md) |
 | 延伸數位鑑識（雲/行動/證據保全） | [`../sop/forensics-extended.md`](../sop/forensics-extended.md) |
+| 對手與網路犯罪生態 | [`adversary-ecosystem.md`](adversary-ecosystem.md) |
+| 資訊操作與認知作戰分析（FIMI） | [`influence-ops.md`](influence-ops.md) |
 
 企業防禦機制總覽見 [`../enterprise/defense.md`](../enterprise/defense.md)。
 

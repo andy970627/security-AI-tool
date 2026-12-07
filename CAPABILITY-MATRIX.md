@@ -1,7 +1,7 @@
 # 能力覆蓋矩陣 / Capability Matrix
 
 > 這份庫「涵蓋到哪、還缺什麼」的全景圖。狀態：✅ 已有專檔｜🟡 概覽/片段｜⏳ 規劃中（Batch 2）。
-> 最後更新：2026-12-07（Batch 5 雲與底層深化）。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
+> 最後更新：2026-12-07（Batch 6 GRC、法規與人）。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
 
 ## 一、既有核心能力（本任務前已建）
 
@@ -79,13 +79,9 @@
 | 工具專家角色（選型、完整性驗證、維護） | ✅ | [`roles/tool-specialist.md`](roles/tool-specialist.md) ＋ `sec-tool-specialist` | 全部 |
 | 法規合規角色（資安法 2025-12-01 施行版、個資法 2025 修正、刑法） | ✅ | [`roles/compliance-officer.md`](roles/compliance-officer.md) ＋ `sec-compliance-officer` | — |
 
-## 五、後續批次規劃中（⏳，尚未建檔）
+## 五、後續批次規劃中（⏳）
 
-| 能力 | 狀態 | 預定檔案 | 備註 |
-|---|---|---|---|
-| GRC 跨框架對照 | ⏳ | `compliance/framework-crosswalk.md` | CSF2.0/CIS8.1/ISO/資安法 |
-| 證照 / 學習路線 | ⏳ | `exams/cert-roadmap.md` | OSCP+/PNPT/eJPT＋藍隊平台 |
-| 滲透報告範本 | ⏳ | `sop/report-template.md` | CVSS v4.0、SysReptor |
+> Batch 2–6 已把規劃清單全部建檔，目前無待建項目。僅餘第 7 批「冷門延伸」（形式化驗證、太空/衛星、遊戲反作弊、OSINT 深化），視需要補。
 
 ## 六、Batch 2 攻擊面補洞新增（✅）
 
@@ -152,6 +148,24 @@
 | 車用安全（CAN/UDS） | ✅ | [`tools/automotive.md`](tools/automotive.md) | Cyber-Physical Systems |
 | AV/EDR 規避（僅概念＋偵測） | ✅ | [`red-team/evasion.md`](red-team/evasion.md) | Malware & Attack Tech |
 | OT/ICS 深化（IEC 62443＋被動偵測） | ✅ | [`tools/ot-ics.md`](tools/ot-ics.md) | Cyber-Physical Systems |
+
+## 十、Batch 6 GRC、法規與人新增（✅）
+
+> 對照 CyBOK v1.1 的 Law & Regulation、Risk Management & Governance、Human Factors、Privacy & Online Rights、Adversarial Behaviours。法規以官方最新條文為準。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| 台灣法規（刑法妨電/資安法/個資法） | ✅ | [`compliance/taiwan-law.md`](compliance/taiwan-law.md) | Law & Regulation |
+| 國際法規（GDPR/NIS2/CRA/DORA/PCI） | ✅ | [`compliance/intl-regulations.md`](compliance/intl-regulations.md) | Law & Regulation |
+| 風險管理（RMF/CSF2.0/ISO27005/FAIR） | ✅ | [`compliance/risk-management.md`](compliance/risk-management.md) | Risk Mgmt & Governance |
+| 框架對照（CSF×ISO×CIS） | ✅ | [`compliance/framework-crosswalk.md`](compliance/framework-crosswalk.md) | Risk Mgmt & Governance |
+| 隱私工程（去識別化/差分隱私/DPIA） | ✅ | [`compliance/privacy-engineering.md`](compliance/privacy-engineering.md) | Privacy & Online Rights |
+| 人因與資安意識 | ✅ | [`compliance/security-awareness.md`](compliance/security-awareness.md) | Human Factors |
+| 漏洞賞金與協同揭露 | ✅ | [`compliance/bug-bounty.md`](compliance/bug-bounty.md) | Law & Regulation |
+| 對手與網路犯罪生態 | ✅ | [`blue-team/adversary-ecosystem.md`](blue-team/adversary-ecosystem.md) | Adversarial Behaviours |
+| 資訊操作/認知作戰分析（FIMI） | ✅ | [`blue-team/influence-ops.md`](blue-team/influence-ops.md) | Adversarial Behaviours |
+| 滲透報告範本（CVSS v4.0） | ✅ | [`sop/report-template.md`](sop/report-template.md) | — |
+| 證照與學習路線 | ✅ | [`exams/cert-roadmap.md`](exams/cert-roadmap.md) | — |
 
 ## 怎麼讀這張表 / How to use
 - 要備某個賽：看「競賽對應」欄挑檔。神盾盃特別補 AI/LLM 與 OT/ICS。

@@ -14,6 +14,7 @@
 | [`shendun-aegis.md`](shendun-aegis.md) | 神盾盃（你寫的「神盾獎」） |
 | [`hitcon.md`](hitcon.md) | HITCON CTF / Cyber Range / Training / Re:CTF |
 | [`others.md`](others.md) | Hack the Tainan、資安社群嘉年華、picoCTF、DEF CON 等 |
+| [`cert-roadmap.md`](cert-roadmap.md) | 證照與學習路線（攻擊/防禦/治理）＋免費練習平台 |
 
 ## 共通準備方向 / Shared prep
 

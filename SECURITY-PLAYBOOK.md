@@ -41,7 +41,7 @@
                        AD: red-team/active-directory.md
                        憑證: red-team/credential-attacks.md
 7. 後滲透 / C2 ─────→ red-team/c2-post-exploitation.md（規避僅概念＋偵測: red-team/evasion.md）
-8. 報告 Report ────→ sop/pentest-methodology.md 的報告段（CVSS、修補建議）
+8. 報告 Report ────→ sop/report-template.md（CVSS v4.0、修補建議）
 ```
 
 ---
@@ -107,7 +107,7 @@
 
 ## 貫穿全程的原則 / Cross-cutting
 
-- **合法第一**：主動對外動作前確認擁有或書面授權；野外漏洞 → [負責任揭露](compliance/responsible-disclosure.md)。
+- **合法第一**：主動對外動作前確認擁有或書面授權；法律邊界見 [`compliance/taiwan-law.md`](compliance/taiwan-law.md)；野外漏洞 → [負責任揭露](compliance/responsible-disclosure.md)、[賞金](compliance/bug-bounty.md)。
 - **先流程、後工具**：卡住時回來看這張圖與對應 SOP，別亂試工具。
 - **先建模、後動手**：設計或規劃攻防前先做威脅建模（[`sop/threat-modeling.md`](sop/threat-modeling.md)）；開發面安全見 [`appsec/secure-coding.md`](appsec/secure-coding.md)、[`appsec/devsecops.md`](appsec/devsecops.md)、[`appsec/supply-chain.md`](appsec/supply-chain.md)。
 - **留紀錄**：指令、時間、結果——給報告與藍隊對帳用。
