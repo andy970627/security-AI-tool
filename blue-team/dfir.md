@@ -27,10 +27,10 @@ DFIR（Digital Forensics & Incident Response，數位鑑識與事件回應）＝
 | 檔案存取 | ShellBags、Jump Lists、LNK、$MFT |
 | 外連/下載 | 瀏覽器歷史、SRUM、DNS 快取 |
 
-## SOP（NIST SP 800-61 對應）
+## SOP（NIST SP 800-61 Rev. 3 對應）
 
 ```
-準備 → 偵測與分析 → 遏制 → 根除 → 復原 → 事後檢討
+準備 → 偵測與分析 → 遏制 → 根除 → 復原 → 事後檢討（Rev. 3 已把這些整合進 CSF 2.0 六功能，見 ../sop/dfir-sop.md）
 實作鏈：
 1. KAPE 對受害主機做 triage 採集（不關機，保全揮發性資料優先）
 2. Plaso 吃採集結果產超級時間軸 → 匯入 Timesketch 檢視

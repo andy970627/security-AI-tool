@@ -49,12 +49,17 @@
 企業縱深防禦總覽見 [`enterprise/defense.md`](enterprise/defense.md)；藍隊基礎見 [`blue-team/README.md`](blue-team/README.md)。
 
 ```
-1. 預防/強化 ──────→ enterprise/defense.md、compliance/（ISO27001/CVE 管理）
-2. 偵測/獵捕 ──────→ blue-team/threat-hunting.md（Sigma/ATT&CK/Atomic）
-3. 分流判斷 ──────→ blue-team/README.md（SIEM/EDR 告警）
-4. 事件回應 IR ───→ sop/dfir-sop.md + blue-team/dfir.md（NIST 800-61）
-5. 惡意程式分析 ──→ blue-team/malware-analysis.md + sop/malware-analysis-sop.md
-6. 情資/修補 ─────→ compliance/cve-vulnerability-mgmt.md、blue-team(CTI/MISP)
+0. 身分與架構 ────→ blue-team/iam-defense.md（身分邊界）、zero-trust.md（NIST 800-207）
+1. 預防/強化 ──────→ enterprise/defense.md、blue-team/hardening.md（CIS/STIG）、compliance/
+2. 情資驅動 ──────→ blue-team/cti.md（STIX/TAXII、ATT&CK 對應缺口）
+3. 偵測/獵捕 ──────→ blue-team/threat-hunting.md、soc-siem.md（SIEM/偵測工程/分流）
+4. 欺敵補強 ──────→ blue-team/deception.md（蜜罐/honeytoken，高信度告警）
+5. 事件回應 IR ───→ sop/dfir-sop.md + blue-team/dfir.md（NIST 800-61 r3 / CSF 2.0）
+6. 自動化回應 ────→ blue-team/soar.md（playbook，破壞性動作設人工關卡）
+7. 惡意程式分析 ──→ blue-team/malware-analysis.md + sop/malware-analysis-sop.md
+8. 鑑識 ──────────→ sop/forensics-extended.md（雲/行動/證據保全）
+9. 復原/韌性 ─────→ blue-team/ransomware-recovery.md（3-2-1-1-0、BCP/DR）
+10. 情資/修補回饋 ─→ compliance/cve-vulnerability-mgmt.md、blue-team/email-security.md（入口防護）
 ```
 
 ---

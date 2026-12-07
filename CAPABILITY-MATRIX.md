@@ -1,7 +1,7 @@
 # 能力覆蓋矩陣 / Capability Matrix
 
 > 這份庫「涵蓋到哪、還缺什麼」的全景圖。狀態：✅ 已有專檔｜🟡 概覽/片段｜⏳ 規劃中（Batch 2）。
-> 最後更新：2026-12-07（Batch 3 應用安全與供應鏈）。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
+> 最後更新：2026-12-07（Batch 4 藍隊營運）。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
 
 ## 一、既有核心能力（本任務前已建）
 
@@ -118,6 +118,24 @@
 | Web3 / 智能合約 | ✅ | [`appsec/web3.md`](appsec/web3.md) | Software Security |
 | Fuzzing / 漏洞研究 | ✅ | [`tools/fuzzing.md`](tools/fuzzing.md) | Software Security |
 | AI/LLM 深化（Agent/MCP/對抗式 ML） | ✅ | [`appsec/ai-llm-security.md`](appsec/ai-llm-security.md)（深化節） | Web & Mobile / AML |
+
+## 八、Batch 4 藍隊營運新增（✅）
+
+> 對照 CyBOK v1.1 的 Security Operations & Incident Management。DFIR 已更新至 **NIST SP 800-61 Rev. 3（2025-04，CSF 2.0 重構）**。防禦導向，實作限自有環境。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| 威脅情資 CTI（STIX/TAXII、鑽石模型） | ✅ | [`blue-team/cti.md`](blue-team/cti.md) | Security Operations |
+| SOC / SIEM / 偵測工程 | ✅ | [`blue-team/soc-siem.md`](blue-team/soc-siem.md) | Security Operations |
+| SOAR 自動化回應 | ✅ | [`blue-team/soar.md`](blue-team/soar.md) | Security Operations |
+| 郵件安全（SPF/DKIM/DMARC/釣魚分析） | ✅ | [`blue-team/email-security.md`](blue-team/email-security.md) | Security Operations |
+| IAM 防禦（MFA/PAM/條件式存取） | ✅ | [`blue-team/iam-defense.md`](blue-team/iam-defense.md) | AAA |
+| 系統強化（CIS/STIG） | ✅ | [`blue-team/hardening.md`](blue-team/hardening.md) | OS & Virtualisation |
+| 網路架構與零信任（SP 800-207） | ✅ | [`blue-team/zero-trust.md`](blue-team/zero-trust.md) | Network Security |
+| 欺敵與蜜罐 | ✅ | [`blue-team/deception.md`](blue-team/deception.md) | Security Operations |
+| 勒索復原與備援（3-2-1-1-0、BCP/DR） | ✅ | [`blue-team/ransomware-recovery.md`](blue-team/ransomware-recovery.md) | Risk Management |
+| 延伸數位鑑識（雲/行動/證據保全） | ✅ | [`sop/forensics-extended.md`](sop/forensics-extended.md) | Forensics |
+| DFIR 更新至 NIST 800-61 Rev. 3 | ✅ | [`sop/dfir-sop.md`](sop/dfir-sop.md) | Security Operations |
 
 ## 怎麼讀這張表 / How to use
 - 要備某個賽：看「競賽對應」欄挑檔。神盾盃特別補 AI/LLM 與 OT/ICS。
