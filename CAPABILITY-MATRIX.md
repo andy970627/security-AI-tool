@@ -63,7 +63,23 @@
 | 逆向/漏洞研究論文庫 | ✅ | [`references/re-papers.md`](references/re-papers.md) | 研究 |
 | 頂層決策樹（整體資安 SOP） | ✅ | [`SECURITY-PLAYBOOK.md`](SECURITY-PLAYBOOK.md) | 全部 |
 
-## 四、Batch 2 規劃中（⏳，尚未建檔）
+## 四、多角色分工（Roles、7 角色 ✅）
+
+> 每個角色＝職責＋SOP＋工具＋交接物；同時提供 Claude Code 子代理定義（`.claude/agents/`）。
+
+| 能力 | 狀態 | 檔案 | 競賽對應 |
+|---|---|---|---|
+| 分工總覽／交接卡／RACI | ✅ | [`roles/README.md`](roles/README.md) | 全部 |
+| 指揮官（授權閘門、分派、總報告） | ✅ | [`roles/commander.md`](roles/commander.md) ＋ `sec-commander` | 團隊賽 |
+| 紅隊角色 | ✅ | [`roles/red-team.md`](roles/red-team.md) ＋ `sec-red-team` | Hack the Tainan、攻防賽 |
+| 藍隊角色 | ✅ | [`roles/blue-team.md`](roles/blue-team.md) ＋ `sec-blue-team` | HITCON Cyber Range |
+| 紫隊角色（對帳、缺口清單） | ✅ | [`roles/purple-team.md`](roles/purple-team.md) ＋ `sec-purple-team` | 攻防賽 |
+| 逆向/漏洞研究角色 | ✅ | [`roles/re-researcher.md`](roles/re-researcher.md) ＋ `sec-re-researcher` | CTF Reverse/Pwn、漏洞研究 |
+| 逆向實務練習（8 題自製＋進階路線） | ✅ | [`labs/re/`](labs/re/) | CTF Reverse |
+| 工具專家角色（選型、完整性驗證、維護） | ✅ | [`roles/tool-specialist.md`](roles/tool-specialist.md) ＋ `sec-tool-specialist` | 全部 |
+| 法規合規角色（資安法 2025-12-01 施行版、個資法 2025 修正、刑法） | ✅ | [`roles/compliance-officer.md`](roles/compliance-officer.md) ＋ `sec-compliance-officer` | — |
+
+## 五、Batch 2 規劃中（⏳，尚未建檔）
 
 | 能力 | 狀態 | 預定檔案 | 備註 |
 |---|---|---|---|

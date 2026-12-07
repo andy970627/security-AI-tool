@@ -12,6 +12,7 @@
 | 防守 / 被駭後處理 | [守方鏈](#守方鏈--defense) |
 | 驗證自己組織的防線 | [`enterprise/attack-testing.md`](enterprise/attack-testing.md)（紫隊/BAS） |
 | 備某個競賽 | [`exams/knowledge-tool-map.md`](exams/knowledge-tool-map.md) |
+| 多人／多角色分工（紅/藍/紫隊、指揮） | [角色分工](#角色分工--roles)＋[`roles/README.md`](roles/README.md) |
 
 ---
 
@@ -70,6 +71,23 @@
 技術工具箱 ───────→ sop/program-analysis-techniques.md
                     （污點/符號執行/fuzzing/相似度/模擬/LLM 輔助）
 論文依據 ─────────→ references/re-papers.md
+實務練習 ─────────→ labs/re/（8 題自製＋外部進階路線）
+```
+
+---
+
+## 角色分工 / Roles
+
+同一個任務拆給不同角色，各走上面一條鏈，用統一交接卡串起來。詳見 [`roles/README.md`](roles/README.md)（Claude Code 子代理在 `.claude/agents/`）。
+
+```
+指揮官 ──→ 授權/RoE、分派 ············ roles/commander.md
+紅隊 ────→ 攻方鏈，產出攻擊紀錄 ······ roles/red-team.md
+紫隊 ────→ 攻擊紀錄 × 告警對帳 ········ roles/purple-team.md
+藍隊 ────→ 守方鏈，補規則與重測 ······ roles/blue-team.md
+逆向研究 ─→ 逆向/分析鏈，產出漏洞或 IOC ···· roles/re-researcher.md（練習 labs/re/）
+工具專家 ─→ 選型、驗證來源、維護環境 ········ roles/tool-specialist.md
+法規合規 ─→ 授權審查、通報判斷、揭露 ········ roles/compliance-officer.md
 ```
 
 ---
