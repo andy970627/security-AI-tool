@@ -79,7 +79,7 @@
 | 工具專家角色（選型、完整性驗證、維護） | ✅ | [`roles/tool-specialist.md`](roles/tool-specialist.md) ＋ `sec-tool-specialist` | 全部 |
 | 法規合規角色（資安法 2025-12-01 施行版、個資法 2025 修正、刑法） | ✅ | [`roles/compliance-officer.md`](roles/compliance-officer.md) ＋ `sec-compliance-officer` | — |
 
-## 五、Batch 2 規劃中（⏳，尚未建檔）
+## 五、後續批次規劃中（⏳，尚未建檔）
 
 | 能力 | 狀態 | 預定檔案 | 備註 |
 |---|---|---|---|
@@ -95,7 +95,7 @@
 | 滲透報告範本 | ⏳ | `sop/report-template.md` | CVSS v4.0、SysReptor |
 | 威脅建模 | ⏳ | `sop/threat-modeling.md` | STRIDE、Threat Dragon、pytm |
 
-## 五、Batch 2 攻擊面補洞新增（✅）
+## 六、Batch 2 攻擊面補洞新增（✅）
 
 > 對照 CyBOK v1.1 的 Physical/Hardware、Network、Web、AAA、Applied Crypto 等領域補齊攻擊面。實作步驟一律限授權或自有環境。
 
