@@ -30,15 +30,17 @@
                        Web 進階(身分/走私): appsec/web-advanced-auth.md
                        行動 App: appsec/mobile.md｜智能合約: appsec/web3.md
                        密碼學誤用: appsec/crypto-weaknesses.md
-                       API/雲/容器: appsec/、cloud/
+                       API/雲/容器: appsec/、cloud/（AWS/GCP/Azure 分檔）
+                       網路設備/VPN: tools/network-devices.md
                        無線/實體/硬體: tools/wireless.md、bluetooth-rf-sdr.md、physical-rfid.md、hardware-sidechannel.md
                        二進位/app 漏洞: 逆向/分析鏈 ↓
 4. 利用 Exploit ────→ ctf/pwn.md（記憶體利用）、tools/injection.md
+                       進階(kernel/瀏覽器/逃逸): red-team/advanced-exploitation.md、tools/virtualization-escape.md
 5. 提權 PrivEsc ────→ red-team/privilege-escalation.md
 6. 橫向 Lateral ────→ red-team/lateral-movement.md（pivoting）
                        AD: red-team/active-directory.md
                        憑證: red-team/credential-attacks.md
-7. 後滲透 / C2 ─────→ red-team/c2-post-exploitation.md
+7. 後滲透 / C2 ─────→ red-team/c2-post-exploitation.md（規避僅概念＋偵測: red-team/evasion.md）
 8. 報告 Report ────→ sop/pentest-methodology.md 的報告段（CVSS、修補建議）
 ```
 

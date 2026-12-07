@@ -46,8 +46,9 @@
 | 密碼與憑證攻擊 | [`credential-attacks.md`](credential-attacks.md) |
 | C2 與後滲透 | [`c2-post-exploitation.md`](c2-post-exploitation.md) |
 | 初始入侵（社交工程/釣魚/AiTM） | [`initial-access.md`](initial-access.md) |
+| 進階利用（kernel＋瀏覽器） | [`advanced-exploitation.md`](advanced-exploitation.md) |
+| AV/EDR 規避（僅概念＋偵測） | [`evasion.md`](evasion.md) |
 
-免殺規避（僅概念＋偵測）為後續批次。
 
 ## 紀律 / Rules of engagement
 

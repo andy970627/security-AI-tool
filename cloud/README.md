@@ -42,6 +42,17 @@
 5. 修補：收斂權限、關 IMDSv1、關閉公開儲存、開啟集中日誌，重跑稽核
 ```
 
+## 各雲深入 / Per-provider deep dives
+
+| 雲 | 檔案 |
+|---|---|
+| AWS | [`aws.md`](aws.md) |
+| GCP | [`gcp.md`](gcp.md) |
+| Azure / Entra | [`azure.md`](azure.md) |
+| 容器 / Kubernetes | [`container-k8s.md`](container-k8s.md) |
+
+雲端鑑識見 [`../sop/forensics-extended.md`](../sop/forensics-extended.md)；虛擬化/沙箱逃逸見 [`../tools/virtualization-escape.md`](../tools/virtualization-escape.md)。
+
 ## 實驗室走查 / Lab walkthrough
 
 - **CloudGoat**（Rhino Security 的 AWS 刻意脆弱情境）：[github](https://github.com/RhinoSecurityLabs/cloudgoat)；**sadcloud**（Terraform 佈署錯誤設定）：[github](https://github.com/nccgroup/sadcloud)。

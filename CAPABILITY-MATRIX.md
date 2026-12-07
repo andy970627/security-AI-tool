@@ -1,7 +1,7 @@
 # 能力覆蓋矩陣 / Capability Matrix
 
 > 這份庫「涵蓋到哪、還缺什麼」的全景圖。狀態：✅ 已有專檔｜🟡 概覽/片段｜⏳ 規劃中（Batch 2）。
-> 最後更新：2026-12-07（Batch 4 藍隊營運）。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
+> 最後更新：2026-12-07（Batch 5 雲與底層深化）。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
 
 ## 一、既有核心能力（本任務前已建）
 
@@ -83,8 +83,6 @@
 
 | 能力 | 狀態 | 預定檔案 | 備註 |
 |---|---|---|---|
-| AV/EDR 規避 | ⏳ | `red-team/evasion.md` | **僅概念＋偵測，不給繞過配方** |
-| IoT / 韌體 / RF-SDR | ⏳ | `tools/iot-firmware-rf.md` | binwalk v3、EMBA、RTL-SDR |
 | GRC 跨框架對照 | ⏳ | `compliance/framework-crosswalk.md` | CSF2.0/CIS8.1/ISO/資安法 |
 | 證照 / 學習路線 | ⏳ | `exams/cert-roadmap.md` | OSCP+/PNPT/eJPT＋藍隊平台 |
 | 滲透報告範本 | ⏳ | `sop/report-template.md` | CVSS v4.0、SysReptor |
@@ -136,6 +134,24 @@
 | 勒索復原與備援（3-2-1-1-0、BCP/DR） | ✅ | [`blue-team/ransomware-recovery.md`](blue-team/ransomware-recovery.md) | Risk Management |
 | 延伸數位鑑識（雲/行動/證據保全） | ✅ | [`sop/forensics-extended.md`](sop/forensics-extended.md) | Forensics |
 | DFIR 更新至 NIST 800-61 Rev. 3 | ✅ | [`sop/dfir-sop.md`](sop/dfir-sop.md) | Security Operations |
+
+## 九、Batch 5 雲與底層深化新增（✅）
+
+> 對照 CyBOK v1.1 的 Distributed Systems、OS & Virtualisation、Network、Hardware、Cyber-Physical 等領域。實作限自有或授權環境。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| AWS 安全（IAM/S3/IMDS/稽核） | ✅ | [`cloud/aws.md`](cloud/aws.md) | Distributed Systems |
+| GCP 安全（服務帳號/IAM 繼承） | ✅ | [`cloud/gcp.md`](cloud/gcp.md) | Distributed Systems |
+| Azure/Entra 安全（角色/應用註冊） | ✅ | [`cloud/azure.md`](cloud/azure.md) | Distributed Systems / AAA |
+| 網路基礎設施（VPN/路由器/DNS/BGP） | ✅ | [`tools/network-devices.md`](tools/network-devices.md) | Network Security |
+| 虛擬化/沙箱逃逸 | ✅ | [`tools/virtualization-escape.md`](tools/virtualization-escape.md) | OS & Virtualisation |
+| 進階利用（kernel＋瀏覽器/JS 引擎） | ✅ | [`red-team/advanced-exploitation.md`](red-team/advanced-exploitation.md) | Software & Platform Security |
+| OS 內部機制（Windows/macOS） | ✅ | [`tools/os-internals.md`](tools/os-internals.md) | OS & Virtualisation |
+| 電信與行動網路（SS7/5G） | ✅ | [`tools/telecom-5g.md`](tools/telecom-5g.md) | Physical Layer & Telecom |
+| 車用安全（CAN/UDS） | ✅ | [`tools/automotive.md`](tools/automotive.md) | Cyber-Physical Systems |
+| AV/EDR 規避（僅概念＋偵測） | ✅ | [`red-team/evasion.md`](red-team/evasion.md) | Malware & Attack Tech |
+| OT/ICS 深化（IEC 62443＋被動偵測） | ✅ | [`tools/ot-ics.md`](tools/ot-ics.md) | Cyber-Physical Systems |
 
 ## 怎麼讀這張表 / How to use
 - 要備某個賽：看「競賽對應」欄挑檔。神盾盃特別補 AI/LLM 與 OT/ICS。
