@@ -34,6 +34,7 @@ This repository is for education, CTF, **authorized** penetration testing, and d
 | 📜 [`compliance/`](compliance/) | ISO 27001 對照、CVE 追蹤與漏洞管理、負責任揭露流程 |
 | 📚 [`references/`](references/) | 一手來源與**國外學術論文**（逆向與漏洞發掘，8 類） |
 | 🏆 [`exams/`](exams/) | 台灣競賽：AIS3、HITCON、金盾獎、神盾盃…＋**知識點/工具對應**＋**報名提醒系統** |
+| 🎭 [`roles/`](roles/) | **多角色分工**：指揮官、紅/藍/紫隊角色卡＋交接卡＋RACI，附 Claude Code 子代理（`.claude/agents/`） |
 
 > 🧭 **不知道從哪開始？** 頂層決策樹 [`SECURITY-PLAYBOOK.md`](SECURITY-PLAYBOOK.md) 依「我現在要做什麼」把你導到對的 SOP（攻／守／逆向分析三條鏈）。
 
@@ -63,8 +64,9 @@ This repository is for education, CTF, **authorized** penetration testing, and d
 | 評估工控 OT/ICS（模擬器） | [`tools/ot-ics.md`](tools/ot-ics.md) |
 | 公開情報蒐集（OSINT） | [`tools/osint.md`](tools/osint.md) |
 | 準備某個比賽 | [`exams/`](exams/) + [`exams/knowledge-tool-map.md`](exams/knowledge-tool-map.md) |
+| 多角色分工（紅/藍/紫隊、指揮官，含 Claude 子代理） | [`roles/`](roles/) |
 
-> 📊 **完整能力覆蓋清單（28 項能力 × 狀態 × 對應檔 × 對應競賽）見 [`CAPABILITY-MATRIX.md`](CAPABILITY-MATRIX.md)。**
+> 📊 **完整能力覆蓋清單（能力 × 狀態 × 對應檔 × 對應競賽）見 [`CAPABILITY-MATRIX.md`](CAPABILITY-MATRIX.md)。**
 
 ---
 
