@@ -22,10 +22,15 @@
 
 ```
 0. 授權與範圍（RoE）── 沒授權不做，見 DISCLAIMER
+0b. OPSEC 自查 ─────→ tools/opsec.md（演練前評估自己匿蹤/會否被溯源）
 1. 偵查 Recon ───────→ sop/osint-sop.md、tools/osint.md（被動/公開）
+1b. 初始入侵 ───────→ red-team/initial-access.md（社交工程/釣魚/AiTM，授權內）
 2. 列舉 Enumeration ─→ red-team/enumeration.md（服務/版本/帳號）
 3. 找破口 ──────────→ Web: ctf/web.md + sop/web-attack-sop.md
+                       Web 進階(身分/走私): appsec/web-advanced-auth.md
+                       密碼學誤用: appsec/crypto-weaknesses.md
                        API/雲/容器: appsec/、cloud/
+                       無線/實體/硬體: tools/wireless.md、bluetooth-rf-sdr.md、physical-rfid.md、hardware-sidechannel.md
                        二進位/app 漏洞: 逆向/分析鏈 ↓
 4. 利用 Exploit ────→ ctf/pwn.md（記憶體利用）、tools/injection.md
 5. 提權 PrivEsc ────→ red-team/privilege-escalation.md
