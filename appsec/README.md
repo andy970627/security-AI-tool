@@ -10,9 +10,10 @@
 | [`api-security.md`](api-security.md) | OWASP API Top 10、REST/GraphQL 測試 | ✅ |
 | [`web-advanced-auth.md`](web-advanced-auth.md) | OAuth/OIDC/SAML/JWT、請求走私、快取投毒、原型鏈 | ✅ |
 | [`crypto-weaknesses.md`](crypto-weaknesses.md) | 密碼學實作弱點（padding oracle、nonce 重用）＋PQC 遷移 | ✅ |
-| `devsecops.md` | SAST/DAST/SCA/secrets/IaC（Batch 2） | ⏳ |
-| `mobile.md` | Android/iOS App 測試（Batch 2） | ⏳ |
-| `supply-chain.md` | SBOM、相依混淆、簽章（Batch 2） | ⏳ |
-| `web3.md` | 智能合約安全（Batch 2） | ⏳ |
+| [`secure-coding.md`](secure-coding.md) | 安全設計原則、程式碼審查、OWASP ASVS 5.0 | ✅ |
+| [`devsecops.md`](devsecops.md) | SAST/DAST/SCA/secrets/IaC 自動化到 CI/CD | ✅ |
+| [`mobile.md`](mobile.md) | 行動 App 測試（MASVS、MobSF、Frida） | ✅ |
+| [`supply-chain.md`](supply-chain.md) | SBOM、相依混淆、Sigstore 簽章、SLSA | ✅ |
+| [`web3.md`](web3.md) | 智能合約安全（Slither、Foundry、Echidna） | ✅ |
 
-容器與雲端另見 [`../cloud/`](../cloud/)。
+威脅建模見 [`../sop/threat-modeling.md`](../sop/threat-modeling.md)；Fuzzing 見 [`../tools/fuzzing.md`](../tools/fuzzing.md)。容器與雲端另見 [`../cloud/`](../cloud/)。

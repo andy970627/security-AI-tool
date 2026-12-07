@@ -17,6 +17,7 @@
 | 📻 藍牙 / RF / SDR | [`bluetooth-rf-sdr.md`](bluetooth-rf-sdr.md) | BLE、Sub-GHz、HackRF、URH（限自有裝置） |
 | 🔑 實體 / RFID / NFC | [`physical-rfid.md`](physical-rfid.md) | Proxmark3、門禁卡研究（限自有/授權） |
 | 🔧 硬體除錯 / 側通道 | [`hardware-sidechannel.md`](hardware-sidechannel.md) | UART/JTAG、ChipWhisperer glitch/DPA（限自有） |
+| 🐛 Fuzzing / 漏洞研究 | [`fuzzing.md`](fuzzing.md) | AFL++、libFuzzer、honggfuzz、boofuzz（限自有/授權） |
 
 > 這裡是**工具參考**；「遇到狀況先做什麼」的流程在 [`../sop/`](../sop/)。
 > 現代攻擊面（雲端、容器/K8s、API、AI/LLM）見 [`../cloud/`](../cloud/) 與 [`../appsec/`](../appsec/)。

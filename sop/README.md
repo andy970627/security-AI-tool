@@ -20,6 +20,7 @@ SOP（Standard Operating Procedure）= 遇到某類情境時「**先做什麼、
 | 惡意程式分析 | [`malware-analysis-sop.md`](malware-analysis-sop.md) | 拿到可疑樣本的分析流程 |
 | OT/ICS 評估 | [`ot-ics-sop.md`](ot-ics-sop.md) | 工控系統的保守評估流程 |
 | 被動偵查 OSINT | [`osint-sop.md`](osint-sop.md) | 只用公開資訊的偵查 |
+| 威脅建模 | [`threat-modeling.md`](threat-modeling.md) | 設計/規劃前系統化找威脅（STRIDE） |
 
 ## ⚠️ 共同前提 / Gate
 

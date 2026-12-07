@@ -1,7 +1,7 @@
 # 能力覆蓋矩陣 / Capability Matrix
 
 > 這份庫「涵蓋到哪、還缺什麼」的全景圖。狀態：✅ 已有專檔｜🟡 概覽/片段｜⏳ 規劃中（Batch 2）。
-> 最後更新：2026-12-07（Batch 2 攻擊面補洞）。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
+> 最後更新：2026-12-07（Batch 3 應用安全與供應鏈）。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
 
 ## 一、既有核心能力（本任務前已建）
 
@@ -83,17 +83,11 @@
 
 | 能力 | 狀態 | 預定檔案 | 備註 |
 |---|---|---|---|
-| DevSecOps（SAST/DAST/SCA/IaC） | ⏳ | `appsec/devsecops.md` | Semgrep、trivy config、gitleaks |
-| 行動 App 安全 | ⏳ | `appsec/mobile.md` | MobSF、Frida、jadx |
-| 供應鏈安全 | ⏳ | `appsec/supply-chain.md` | SBOM、Syft/Grype、Sigstore |
-| Web3 / 智能合約 | ⏳ | `appsec/web3.md` | Slither、Foundry |
 | AV/EDR 規避 | ⏳ | `red-team/evasion.md` | **僅概念＋偵測，不給繞過配方** |
 | IoT / 韌體 / RF-SDR | ⏳ | `tools/iot-firmware-rf.md` | binwalk v3、EMBA、RTL-SDR |
-| Fuzzing / 漏洞研究 | ⏳ | `tools/fuzzing.md` | AFL++、libFuzzer、boofuzz |
 | GRC 跨框架對照 | ⏳ | `compliance/framework-crosswalk.md` | CSF2.0/CIS8.1/ISO/資安法 |
 | 證照 / 學習路線 | ⏳ | `exams/cert-roadmap.md` | OSCP+/PNPT/eJPT＋藍隊平台 |
 | 滲透報告範本 | ⏳ | `sop/report-template.md` | CVSS v4.0、SysReptor |
-| 威脅建模 | ⏳ | `sop/threat-modeling.md` | STRIDE、Threat Dragon、pytm |
 
 ## 六、Batch 2 攻擊面補洞新增（✅）
 
@@ -109,6 +103,21 @@
 | 硬體除錯與側通道 | ✅ | [`tools/hardware-sidechannel.md`](tools/hardware-sidechannel.md) | Hardware Security |
 | Web 進階：身分協定（OAuth/JWT/SAML）＋走私/快取/原型鏈 | ✅ | [`appsec/web-advanced-auth.md`](appsec/web-advanced-auth.md) | Web & Mobile Security |
 | 密碼學實作弱點＋後量子遷移(PQC) | ✅ | [`appsec/crypto-weaknesses.md`](appsec/crypto-weaknesses.md) | Applied Cryptography |
+
+## 七、Batch 3 應用安全與供應鏈新增（✅）
+
+> 對照 CyBOK v1.1 的 Software Security、Secure Software Lifecycle、Web & Mobile 等領域。實作步驟限授權或自有環境。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| 安全程式設計與程式碼審查（ASVS 5.0） | ✅ | [`appsec/secure-coding.md`](appsec/secure-coding.md) | Secure Software Lifecycle |
+| DevSecOps（SAST/DAST/SCA/IaC/secrets） | ✅ | [`appsec/devsecops.md`](appsec/devsecops.md) | Secure Software Lifecycle |
+| 供應鏈安全（SBOM/簽章/相依混淆） | ✅ | [`appsec/supply-chain.md`](appsec/supply-chain.md) | Secure Software Lifecycle |
+| 威脅建模（STRIDE/pytm） | ✅ | [`sop/threat-modeling.md`](sop/threat-modeling.md) | Security Operations & Incident Mgmt |
+| 行動 App 安全（MASVS/Frida） | ✅ | [`appsec/mobile.md`](appsec/mobile.md) | Web & Mobile Security |
+| Web3 / 智能合約 | ✅ | [`appsec/web3.md`](appsec/web3.md) | Software Security |
+| Fuzzing / 漏洞研究 | ✅ | [`tools/fuzzing.md`](tools/fuzzing.md) | Software Security |
+| AI/LLM 深化（Agent/MCP/對抗式 ML） | ✅ | [`appsec/ai-llm-security.md`](appsec/ai-llm-security.md)（深化節） | Web & Mobile / AML |
 
 ## 怎麼讀這張表 / How to use
 - 要備某個賽：看「競賽對應」欄挑檔。神盾盃特別補 AI/LLM 與 OT/ICS。

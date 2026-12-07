@@ -28,6 +28,7 @@
 2. 列舉 Enumeration ─→ red-team/enumeration.md（服務/版本/帳號）
 3. 找破口 ──────────→ Web: ctf/web.md + sop/web-attack-sop.md
                        Web 進階(身分/走私): appsec/web-advanced-auth.md
+                       行動 App: appsec/mobile.md｜智能合約: appsec/web3.md
                        密碼學誤用: appsec/crypto-weaknesses.md
                        API/雲/容器: appsec/、cloud/
                        無線/實體/硬體: tools/wireless.md、bluetooth-rf-sdr.md、physical-rfid.md、hardware-sidechannel.md
@@ -73,7 +74,7 @@
   惡意程式 ───────→ sop/malware-analysis-sop.md
 找漏洞 capstone ──→ sop/vuln-discovery-from-re-sop.md
                     （攻擊面→危險 sink→污點→可達→實驗室 PoC→揭露）
-技術工具箱 ───────→ sop/program-analysis-techniques.md
+技術工具箱 ───────→ sop/program-analysis-techniques.md、tools/fuzzing.md
                     （污點/符號執行/fuzzing/相似度/模擬/LLM 輔助）
 論文依據 ─────────→ references/re-papers.md
 實務練習 ─────────→ labs/re/（8 題自製＋外部進階路線）
@@ -101,6 +102,7 @@
 
 - **合法第一**：主動對外動作前確認擁有或書面授權；野外漏洞 → [負責任揭露](compliance/responsible-disclosure.md)。
 - **先流程、後工具**：卡住時回來看這張圖與對應 SOP，別亂試工具。
+- **先建模、後動手**：設計或規劃攻防前先做威脅建模（[`sop/threat-modeling.md`](sop/threat-modeling.md)）；開發面安全見 [`appsec/secure-coding.md`](appsec/secure-coding.md)、[`appsec/devsecops.md`](appsec/devsecops.md)、[`appsec/supply-chain.md`](appsec/supply-chain.md)。
 - **留紀錄**：指令、時間、結果——給報告與藍隊對帳用。
 - **實驗室隔離**：惡意樣本與高風險操作一律在隔離 VM，見 [`tools/virtualization.md`](tools/virtualization.md)。
 - **能力現況**：哪些已建、哪些待補，見 [`CAPABILITY-MATRIX.md`](CAPABILITY-MATRIX.md)。

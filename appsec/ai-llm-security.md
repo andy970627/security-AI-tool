@@ -62,3 +62,32 @@ OWASP GenAI Security Project 於 **2026 年** 發布最新版（取代 2025 版�
 
 - [OWASP GenAI Security Project](https://genai.owasp.org/)
 - [MITRE ATLAS](https://atlas.mitre.org/) · [NVIDIA garak 文件](https://github.com/NVIDIA/garak)
+
+## 深化：Agent / MCP / 對抗式機器學習 / Deepening
+
+> 從「單輪 prompt 注入」擴到**自主代理、模型供應鏈、模型本身**的攻擊面。對應 OWASP Agentic 清單、MITRE ATLAS。
+
+### 代理與工具（Agent / MCP）
+- **間接提示注入**：注入藏在代理會讀到的資料裡（網頁、檔案、郵件、工具輸出），劫持其行動——代理有工具權限時後果放大（擅自寄信、刪檔、呼叫 API）。
+- **MCP / 工具安全**：工具權限過大、工具描述可被污染（tool poisoning）、跨工具資料外洩。對策：最小工具權限、人類確認高風險動作、把外部內容當資料而非指令、輸出做過濾。
+- **過度代理 Excessive Agency**：給代理的自主權/權限超過必要。
+
+### 模型供應鏈
+- 下載的模型權重可能夾帶惡意（pickle 反序列化 RCE）→ 用 **safetensors** 格式、來源驗證。
+- 被污染的訓練/微調資料（**資料投毒**、後門觸發詞）。
+
+### 對抗式機器學習 / Adversarial ML
+- **逃避 Evasion**：對抗樣本讓分類器誤判（影像/惡意程式偵測）。
+- **模型萃取/反推**：查詢多次重建模型或還原訓練資料（成員推斷）。
+- 框架參考：**MITRE ATLAS**（AI 系統的 ATT&CK）。
+
+### 工具 / Tools（深化）
+| 工具 | 用途 | 連結 |
+|---|---|---|
+| **Garak** | LLM 漏洞掃描器 | [github](https://github.com/NVIDIA/garak) |
+| **PyRIT** | 生成式 AI 紅隊自動化 | [github](https://github.com/Azure/PyRIT) |
+| **Counterfit / ART** | 對抗式 ML 攻擊工具箱 | [ART](https://github.com/Trusted-AI/adversarial-robustness-toolbox) |
+
+### 深入（深化）
+- [MITRE ATLAS](https://atlas.mitre.org/)
+- [OWASP Top 10 for Agentic / LLM](https://genai.owasp.org/)
