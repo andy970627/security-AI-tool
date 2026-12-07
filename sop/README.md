@@ -9,6 +9,10 @@ SOP（Standard Operating Procedure）= 遇到某類情境時「**先做什麼、
 | 逆向工程 SOP | [`reverse-engineering-sop.md`](reverse-engineering-sop.md) | 拿到一個 binary 要逆向 |
 | 攔封包 SOP | [`packet-capture-sop.md`](packet-capture-sop.md) | 要抓/分析網路流量 |
 | CTF 解題流程 | [`ctf-playbook.md`](ctf-playbook.md) | 比賽當下的節奏與賽後整理 |
+| 事件回應 IR | [`dfir-sop.md`](dfir-sop.md) | 被駭後的查證與善後（NIST 800-61） |
+| 惡意程式分析 | [`malware-analysis-sop.md`](malware-analysis-sop.md) | 拿到可疑樣本的分析流程 |
+| OT/ICS 評估 | [`ot-ics-sop.md`](ot-ics-sop.md) | 工控系統的保守評估流程 |
+| 被動偵查 OSINT | [`osint-sop.md`](osint-sop.md) | 只用公開資訊的偵查 |
 
 ## ⚠️ 共同前提 / Gate
 

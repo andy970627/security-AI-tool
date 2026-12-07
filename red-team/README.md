@@ -30,8 +30,23 @@
 | **Metasploit** | 漏洞利用框架 | [metasploit.com](https://www.metasploit.com/) |
 | **Sliver** | 開源 C2 | [github](https://github.com/BishopFox/sliver) |
 | **Impacket** | Windows 網路協定工具組 | [github](https://github.com/fortra/impacket) |
-| **BloodHound** | AD 攻擊路徑分析 | [github](https://github.com/BloodHoundAD/BloodHound) |
+| **BloodHound CE** | AD 攻擊路徑分析（SpecterOps，取代舊 BloodHoundAD） | [github](https://github.com/SpecterOps/BloodHound) |
 | **NetExec (nxc)** | 網路滲透瑞士刀 | [github](https://github.com/Pennyw0rth/NetExec) |
+
+## 各主題深入 / Deep dives
+
+概覽之外，每個階段有專檔（工具表＋操作步驟＋實驗室走查＋偵測對應）：
+
+| 主題 | 檔案 |
+|---|---|
+| AD 網域攻擊（Kerberoast→DCSync） | [`active-directory.md`](active-directory.md) |
+| 服務列舉 | [`enumeration.md`](enumeration.md) |
+| 提權（Linux+Windows） | [`privilege-escalation.md`](privilege-escalation.md) |
+| 橫向移動 / pivoting | [`lateral-movement.md`](lateral-movement.md) |
+| 密碼與憑證攻擊 | [`credential-attacks.md`](credential-attacks.md) |
+| C2 與後滲透 | [`c2-post-exploitation.md`](c2-post-exploitation.md) |
+
+初始入侵/釣魚、免殺規避為 Batch 2（規劃中）。
 
 ## 紀律 / Rules of engagement
 

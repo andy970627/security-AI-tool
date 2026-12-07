@@ -1,0 +1,71 @@
+# 能力覆蓋矩陣 / Capability Matrix
+
+> 這份庫「涵蓋到哪、還缺什麼」的全景圖。狀態：✅ 已有專檔｜🟡 概覽/片段｜⏳ 規劃中（Batch 2）。
+> 最後更新：2026-12-07。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
+
+## 一、既有核心能力（本任務前已建）
+
+| 能力 | 狀態 | 檔案 | 競賽對應 |
+|---|---|---|---|
+| CTF Web | ✅ | [`ctf/web.md`](ctf/web.md) | AIS3/金盾/神盾/HITCON/pico |
+| CTF Pwn（二進位利用） | ✅ | [`ctf/pwn.md`](ctf/pwn.md) | AIS3/HITCON/DEF CON |
+| CTF Reverse（逆向） | ✅ | [`ctf/reverse.md`](ctf/reverse.md) | 全部 |
+| CTF Crypto（密碼學） | ✅ | [`ctf/crypto.md`](ctf/crypto.md) | AIS3/金盾/神盾 |
+| CTF Forensics（鑑識） | ✅ | [`ctf/forensics.md`](ctf/forensics.md) | 金盾/HITCON CR |
+| CTF Misc | ✅ | [`ctf/misc.md`](ctf/misc.md) | 全部 |
+| 紅隊總覽（ATT&CK） | ✅ | [`red-team/README.md`](red-team/README.md) | Hack the Tainan |
+| 藍隊總覽（SIEM/IDS/DFIR/CTI） | ✅ | [`blue-team/README.md`](blue-team/README.md) | HITCON Cyber Range |
+| 企業防禦（縱深防禦） | ✅ | [`enterprise/defense.md`](enterprise/defense.md) | — |
+| 企業攻擊測試（紅/紫/BAS） | ✅ | [`enterprise/attack-testing.md`](enterprise/attack-testing.md) | — |
+| 虛擬機/環境 | ✅ | [`tools/virtualization.md`](tools/virtualization.md) | 全部 |
+| 逆向工具 | ✅ | [`tools/reverse-engineering.md`](tools/reverse-engineering.md) | 全部 |
+| Web 分析工具 | ✅ | [`tools/web-analysis.md`](tools/web-analysis.md) | 全部 |
+| 注入攻擊 | ✅ | [`tools/injection.md`](tools/injection.md) | Web 類 |
+| 封包/網路 | ✅ | [`tools/network-packet.md`](tools/network-packet.md) | Forensics |
+| 匿名/隱藏 IP | ✅ | [`tools/anonymity.md`](tools/anonymity.md) | — |
+| 滲透方法論/各 SOP | ✅ | [`sop/`](sop/) | Hack the Tainan |
+| ISO 27001 / CVE / 負責任揭露 | ✅ | [`compliance/`](compliance/) | — |
+| 台灣競賽總表＋報名提醒 | ✅ | [`exams/`](exams/) | 全部 |
+
+## 二、本次 Batch 1 新增（14 能力、✅）
+
+| 能力 | 狀態 | 檔案 | 競賽對應 |
+|---|---|---|---|
+| AD 網域攻擊 | ✅ | [`red-team/active-directory.md`](red-team/active-directory.md) | Hack the Tainan、OSCP 類 |
+| 服務列舉 | ✅ | [`red-team/enumeration.md`](red-team/enumeration.md) | 攻防賽通用 |
+| 提權（Linux+Windows） | ✅ | [`red-team/privilege-escalation.md`](red-team/privilege-escalation.md) | 攻防賽通用 |
+| 橫向移動 / pivoting | ✅ | [`red-team/lateral-movement.md`](red-team/lateral-movement.md) | Hack the Tainan |
+| 密碼 / 憑證攻擊 | ✅ | [`red-team/credential-attacks.md`](red-team/credential-attacks.md) | 攻防賽通用 |
+| C2 / 後滲透 | ✅ | [`red-team/c2-post-exploitation.md`](red-team/c2-post-exploitation.md) | 紅隊 |
+| AI / LLM 安全 | ✅ | [`appsec/ai-llm-security.md`](appsec/ai-llm-security.md) | **神盾盃 AI** |
+| API 安全 | ✅ | [`appsec/api-security.md`](appsec/api-security.md) | 現代 Web |
+| 雲端安全 | ✅ | [`cloud/README.md`](cloud/README.md) | — |
+| 容器 / Kubernetes | ✅ | [`cloud/container-k8s.md`](cloud/container-k8s.md) | — |
+| DFIR 完整流程 | ✅ | [`blue-team/dfir.md`](blue-team/dfir.md) ＋ [`sop/dfir-sop.md`](sop/dfir-sop.md) | **HITCON Cyber Range** |
+| 威脅獵捕 / 偵測工程 | ✅ | [`blue-team/threat-hunting.md`](blue-team/threat-hunting.md) | HITCON Cyber Range |
+| 惡意程式分析 | ✅ | [`blue-team/malware-analysis.md`](blue-team/malware-analysis.md) ＋ [`sop/malware-analysis-sop.md`](sop/malware-analysis-sop.md) | HITCON CR、CTF Reverse |
+| OT / ICS / SCADA | ✅ | [`tools/ot-ics.md`](tools/ot-ics.md) ＋ [`sop/ot-ics-sop.md`](sop/ot-ics-sop.md) | **神盾盃 國防/關基** |
+| OSINT（整併） | ✅ | [`tools/osint.md`](tools/osint.md) ＋ [`sop/osint-sop.md`](sop/osint-sop.md) | CTF Misc |
+
+## 三、Batch 2 規劃中（⏳，尚未建檔）
+
+| 能力 | 狀態 | 預定檔案 | 備註 |
+|---|---|---|---|
+| DevSecOps（SAST/DAST/SCA/IaC） | ⏳ | `appsec/devsecops.md` | Semgrep、trivy config、gitleaks |
+| 行動 App 安全 | ⏳ | `appsec/mobile.md` | MobSF、Frida、jadx |
+| 供應鏈安全 | ⏳ | `appsec/supply-chain.md` | SBOM、Syft/Grype、Sigstore |
+| Web3 / 智能合約 | ⏳ | `appsec/web3.md` | Slither、Foundry |
+| 初始入侵 / 釣魚派送 | ⏳ | `red-team/initial-access.md` | GoPhish、SET、evilginx |
+| AV/EDR 規避 | ⏳ | `red-team/evasion.md` | **僅概念＋偵測，不給繞過配方** |
+| 無線 / Wi-Fi | ⏳ | `tools/wireless.md` | aircrack-ng、hcxdumptool |
+| IoT / 韌體 / RF-SDR | ⏳ | `tools/iot-firmware-rf.md` | binwalk v3、EMBA、RTL-SDR |
+| Fuzzing / 漏洞研究 | ⏳ | `tools/fuzzing.md` | AFL++、libFuzzer、boofuzz |
+| GRC 跨框架對照 | ⏳ | `compliance/framework-crosswalk.md` | CSF2.0/CIS8.1/ISO/資安法 |
+| 證照 / 學習路線 | ⏳ | `exams/cert-roadmap.md` | OSCP+/PNPT/eJPT＋藍隊平台 |
+| 滲透報告範本 | ⏳ | `sop/report-template.md` | CVSS v4.0、SysReptor |
+| 威脅建模 | ⏳ | `sop/threat-modeling.md` | STRIDE、Threat Dragon、pytm |
+
+## 怎麼讀這張表 / How to use
+- 要備某個賽：看「競賽對應」欄挑檔。神盾盃特別補 AI/LLM 與 OT/ICS。
+- 要補能力：⏳ 的就是還沒做的，依優先序逐批建。
+- 這張表隨建檔更新；新增能力時同步改這裡的狀態。

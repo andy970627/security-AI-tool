@@ -10,8 +10,11 @@
 | 💉 注入攻擊 | [`injection.md`](injection.md) | SQLi、命令注入、樣板注入等（限授權） |
 | 📡 封包 / 網路 | [`network-packet.md`](network-packet.md) | 抓包、分析、中間人（限自有網路） |
 | 🕶️ 隱藏 IP / 匿名 | [`anonymity.md`](anonymity.md) | Tor、proxychains、VPN（合法用途） |
+| 🏭 OT / ICS / SCADA | [`ot-ics.md`](ot-ics.md) | 工控協定、模擬器、被動測繪（對應神盾盃） |
+| 🔎 OSINT | [`osint.md`](osint.md) | 公開來源情報蒐集（被動） |
 
 > 這裡是**工具參考**；「遇到狀況先做什麼」的流程在 [`../sop/`](../sop/)。
+> 現代攻擊面（雲端、容器/K8s、API、AI/LLM）見 [`../cloud/`](../cloud/) 與 [`../appsec/`](../appsec/)。
 
 ## 一次裝好 / Base install
 

@@ -22,7 +22,7 @@
 ## 偵測工程 / Detection engineering
 
 - 把每個 [ATT&CK](https://attack.mitre.org/) 技術 → 對應可觀測的日誌/行為 → 寫成偵測規則。
-- 規則格式：[Sigma](https://github.com/SigmaHQ/sigma)（通用）、[YARA](https://github.com/VirusTotal/yara)（檔案/惡意樣本）。
+- 規則格式：[Sigma](https://github.com/SigmaHQ/sigma)（通用）、[YARA-X](https://github.com/VirusTotal/yara-x)（檔案/惡意樣本；取代維護模式的舊 YARA）。
 
 ## 事件回應流程 / IR（NIST SP 800-61）
 

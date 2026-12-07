@@ -11,9 +11,10 @@
 | **日誌與 SIEM** | 集中蒐集/關聯事件 | Wazuh、Elastic (ELK)、Splunk |
 | **入侵偵測 IDS/IPS** | 偵測/阻擋惡意流量 | Suricata、Snort、Zeek |
 | **端點偵測 EDR** | 端點行為監控 | Wazuh、Velociraptor |
-| **偵測工程** | 寫偵測規則 | [Sigma](https://github.com/SigmaHQ/sigma)、[YARA](https://github.com/VirusTotal/yara) |
+| **偵測工程** | 寫偵測規則 | [Sigma](https://github.com/SigmaHQ/sigma)、[YARA-X](https://github.com/VirusTotal/yara-x) |
 | **威脅獵捕 Hunting** | 主動找潛伏威脅 | 對照 ATT&CK、假設驅動 |
 | **事件回應 DFIR** | 處理與鑑識事件 | Volatility、Velociraptor、TheHive |
+| **惡意程式分析** | 分析樣本、產偵測規則 | DIE、CAPA、CAPEv2、YARA-X |
 | **威脅情資 CTI** | 蒐集 IOC/對手情報 | MISP、OpenCTI |
 | **弱點管理** | 修補漏洞 | 見 [`../compliance/cve-vulnerability-mgmt.md`](../compliance/cve-vulnerability-mgmt.md) |
 
@@ -38,6 +39,16 @@
 | **Sigma** | 通用偵測規則格式 | [github](https://github.com/SigmaHQ/sigma) |
 | **MISP** | 威脅情資共享 | [misp-project.org](https://www.misp-project.org/) |
 | **Velociraptor** | 端點鑑識/獵捕 | [github](https://github.com/Velocidex/velociraptor) |
+
+## 各主題深入 / Deep dives
+
+| 主題 | 檔案 |
+|---|---|
+| DFIR（事件回應完整流程） | [`dfir.md`](dfir.md) ＋ [`../sop/dfir-sop.md`](../sop/dfir-sop.md) |
+| 威脅獵捕與偵測工程 | [`threat-hunting.md`](threat-hunting.md) |
+| 惡意程式分析 | [`malware-analysis.md`](malware-analysis.md) ＋ [`../sop/malware-analysis-sop.md`](../sop/malware-analysis-sop.md) |
+
+企業防禦機制總覽見 [`../enterprise/defense.md`](../enterprise/defense.md)。
 
 ## 深入 / Go deeper
 

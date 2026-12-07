@@ -27,7 +27,9 @@ This repository is for education, CTF, **authorized** penetration testing, and d
 | 🔴 [`red-team/`](red-team/) | 紅隊：偵查、初始入侵、提權、橫向移動、C2，對照 MITRE ATT&CK |
 | 🔵 [`blue-team/`](blue-team/) | 藍隊：偵測、SIEM、IDS/IPS、DFIR、系統強化、威脅情資 |
 | 🏢 [`enterprise/`](enterprise/) | **企業攻防**：防禦機制（SOC/EDR/SIEM/Zero Trust）＋攻擊測試（紅/紫隊、BAS、Bug Bounty） |
-| 🧰 [`tools/`](tools/) | 工具清單：虛擬機、逆向、Web 分析、注入、封包、匿名/隱藏 IP |
+| ☁️ [`cloud/`](cloud/) | **雲端**：IAM/組態稽核（Prowler/ScoutSuite）、容器與 Kubernetes |
+| 🧪 [`appsec/`](appsec/) | **應用安全**：AI/LLM（對應神盾盃）、API、行動、DevSecOps、供應鏈 |
+| 🧰 [`tools/`](tools/) | 工具清單：虛擬機、逆向、Web 分析、注入、封包、匿名/隱藏 IP、OT/ICS、OSINT |
 | 📋 [`sop/`](sop/) | 標準流程：逆向 SOP、Web 攻擊 SOP、攔封包 SOP、滲透測試方法論、CTF 解題流程 |
 | 📜 [`compliance/`](compliance/) | ISO 27001 對照、CVE 追蹤與漏洞管理、負責任揭露流程 |
 | 🏆 [`exams/`](exams/) | 台灣競賽：AIS3、HITCON、金盾獎、神盾盃…＋**知識點/工具對應**＋**報名提醒系統** |
@@ -46,7 +48,16 @@ This repository is for education, CTF, **authorized** penetration testing, and d
 | 測自己組織的防線（授權） | [`enterprise/attack-testing.md`](enterprise/attack-testing.md) |
 | 追蹤/修補已知漏洞（自有資產） | [`compliance/cve-vulnerability-mgmt.md`](compliance/cve-vulnerability-mgmt.md) |
 | 合法通報他人系統的漏洞 | [`compliance/responsible-disclosure.md`](compliance/responsible-disclosure.md) |
+| 打 AD 網域 / 提權 / 打進內網另一段 | [`red-team/active-directory.md`](red-team/active-directory.md)、[`privilege-escalation.md`](red-team/privilege-escalation.md)、[`lateral-movement.md`](red-team/lateral-movement.md) |
+| 稽核/攻防自有雲端或 K8s | [`cloud/`](cloud/) |
+| 測 API 或 AI/LLM 應用 | [`appsec/api-security.md`](appsec/api-security.md)、[`appsec/ai-llm-security.md`](appsec/ai-llm-security.md) |
+| 被駭後查證與善後 | [`sop/dfir-sop.md`](sop/dfir-sop.md) + [`blue-team/dfir.md`](blue-team/dfir.md) |
+| 分析可疑樣本（惡意程式） | [`blue-team/malware-analysis.md`](blue-team/malware-analysis.md) |
+| 評估工控 OT/ICS（模擬器） | [`tools/ot-ics.md`](tools/ot-ics.md) |
+| 公開情報蒐集（OSINT） | [`tools/osint.md`](tools/osint.md) |
 | 準備某個比賽 | [`exams/`](exams/) + [`exams/knowledge-tool-map.md`](exams/knowledge-tool-map.md) |
+
+> 📊 **完整能力覆蓋清單（28 項能力 × 狀態 × 對應檔 × 對應競賽）見 [`CAPABILITY-MATRIX.md`](CAPABILITY-MATRIX.md)。**
 
 ---
 
