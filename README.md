@@ -36,6 +36,7 @@ This repository is for education, CTF, **authorized** penetration testing, and d
 | 🏆 [`exams/`](exams/) | 台灣競賽：AIS3、HITCON、金盾獎、神盾盃…＋**知識點/工具對應**＋**報名提醒系統** |
 | 🏋️ [`labs/`](labs/) | **實務練習**：逆向 8 題自製練習（含提示分級、走查、解答腳本）＋外部進階路線 |
 | 🎭 [`roles/`](roles/) | **多角色分工**：指揮官、紅/藍/紫隊、逆向研究、工具專家、法規合規角色卡＋交接卡＋RACI，附 Claude Code 子代理（`.claude/agents/`） |
+| 🧵 [`network-track/`](network-track/) | **深度網路拆解專修 track**：把網路逐層逐欄位拆到底、手寫 parser、協定逆向、內網橫移機制、流量偵測（深度層＋自製練習，分批建置中） |
 
 > 🧭 **不知道從哪開始？** 頂層決策樹 [`SECURITY-PLAYBOOK.md`](SECURITY-PLAYBOOK.md) 依「我現在要做什麼」把你導到對的 SOP（攻／守／逆向分析三條鏈）。
 
@@ -50,6 +51,7 @@ This repository is for education, CTF, **authorized** penetration testing, and d
 | 分析可疑程式（逆向） | [`sop/reverse-engineering-sop.md`](sop/reverse-engineering-sop.md) + [`tools/reverse-engineering.md`](tools/reverse-engineering.md) + [`tools/virtualization.md`](tools/virtualization.md) |
 | 打底層基礎（架構/ABI/記憶體/緩解） | [`tools/re-foundations.md`](tools/re-foundations.md) |
 | 動手練逆向（8 題由淺到深） | [`labs/re/`](labs/re/) |
+| 很深度地拆網路／逆向協定／看懂內網機制 | [`network-track/`](network-track/)（含手寫 parser 練習 [`network-track/labs/`](network-track/labs/)） |
 | 對 app/binary 找漏洞點（capstone） | [`sop/vuln-discovery-from-re-sop.md`](sop/vuln-discovery-from-re-sop.md) + [`sop/program-analysis-techniques.md`](sop/program-analysis-techniques.md) |
 | 逆 Android / iOS / 韌體 | [`sop/android-re-sop.md`](sop/android-re-sop.md)、[`ios-re-sop.md`](sop/ios-re-sop.md)、[`firmware-re-sop.md`](sop/firmware-re-sop.md) |
 | 找逆向/漏洞研究的論文依據 | [`references/re-papers.md`](references/re-papers.md) |
