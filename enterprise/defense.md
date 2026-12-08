@@ -17,16 +17,16 @@
 | **弱點管理** | 弱掃、修補、SCA | 見 [`../compliance/cve-vulnerability-mgmt.md`](../compliance/cve-vulnerability-mgmt.md) | OpenVAS、Trivy、DefectDojo |
 | **威脅情資 CTI** | IOC、對手情報 | 提早預警 | MISP、OpenCTI |
 | **人員** | 資安意識訓練、釣魚演練 | 人是最常見破口 | GoPhish（授權內） |
-| **事件回應 IR** | IR 計畫、演練 | NIST SP 800-61 流程 | TheHive、Velociraptor |
+| **事件回應 IR** | IR 計畫、演練 | NIST SP 800-61 Rev. 3 | TheHive、Velociraptor |
 
 ## 偵測工程 / Detection engineering
 
 - 把每個 [ATT&CK](https://attack.mitre.org/) 技術 → 對應可觀測的日誌/行為 → 寫成偵測規則。
 - 規則格式：[Sigma](https://github.com/SigmaHQ/sigma)（通用）、[YARA-X](https://github.com/VirusTotal/yara-x)（檔案/惡意樣本；取代維護模式的舊 YARA）。
 
-## 事件回應流程 / IR（NIST SP 800-61）
+## 事件回應流程 / IR（NIST SP 800-61 Rev. 3）
 
-準備 → 偵測與分析 → 遏制 → 根除 → 復原 → 事後檢討。
+準備 → 偵測與分析 → 遏制 → 根除 → 復原 → 事後檢討；Rev. 3（2025-04）整合進 CSF 2.0 六功能。詳見 [`../sop/dfir-sop.md`](../sop/dfir-sop.md)。
 
 ## 開源堆疊範例 / Open-source blue stack
 

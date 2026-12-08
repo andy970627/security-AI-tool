@@ -25,9 +25,9 @@
 3. **縱深防禦**：一層被突破還有下一層（邊界、網段、端點、身分、資料）。
 4. **假設已被入侵**（assume breach）：重點放在**快速偵測與回應**，不只防堵。
 
-## 事件回應流程 / IR（NIST SP 800-61）
+## 事件回應流程 / IR（NIST SP 800-61 Rev. 3）
 
-準備 → 偵測與分析 → 遏制 → 根除 → 復原 → 事後檢討。
+準備 → 偵測與分析 → 遏制 → 根除 → 復原 → 事後檢討；Rev. 3（2025-04）已整合進 CSF 2.0 六功能。詳見 [`../sop/dfir-sop.md`](../sop/dfir-sop.md)。
 
 ## 常用開源 / Key open-source
 
@@ -47,6 +47,18 @@
 | DFIR（事件回應完整流程） | [`dfir.md`](dfir.md) ＋ [`../sop/dfir-sop.md`](../sop/dfir-sop.md) |
 | 威脅獵捕與偵測工程 | [`threat-hunting.md`](threat-hunting.md) |
 | 惡意程式分析 | [`malware-analysis.md`](malware-analysis.md) ＋ [`../sop/malware-analysis-sop.md`](../sop/malware-analysis-sop.md) |
+| 威脅情資 CTI（完整版） | [`cti.md`](cti.md) |
+| SOC / SIEM / 偵測工程 | [`soc-siem.md`](soc-siem.md) |
+| SOAR 自動化回應 | [`soar.md`](soar.md) |
+| 郵件安全（SPF/DKIM/DMARC/釣魚分析） | [`email-security.md`](email-security.md) |
+| 身分與存取管理（防禦） | [`iam-defense.md`](iam-defense.md) |
+| 系統強化（CIS/STIG） | [`hardening.md`](hardening.md) |
+| 網路架構與零信任 | [`zero-trust.md`](zero-trust.md) |
+| 欺敵與蜜罐 | [`deception.md`](deception.md) |
+| 勒索復原與備援 BCP/DR | [`ransomware-recovery.md`](ransomware-recovery.md) |
+| 延伸數位鑑識（雲/行動/證據保全） | [`../sop/forensics-extended.md`](../sop/forensics-extended.md) |
+| 對手與網路犯罪生態 | [`adversary-ecosystem.md`](adversary-ecosystem.md) |
+| 資訊操作與認知作戰分析（FIMI） | [`influence-ops.md`](influence-ops.md) |
 
 企業防禦機制總覽見 [`../enterprise/defense.md`](../enterprise/defense.md)。
 

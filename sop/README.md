@@ -16,10 +16,13 @@ SOP（Standard Operating Procedure）= 遇到某類情境時「**先做什麼、
 | 程式分析技術 | [`program-analysis-techniques.md`](program-analysis-techniques.md) | 污點/符號執行/fuzzing/diffing/LLM 怎麼選 |
 | 攔封包 SOP | [`packet-capture-sop.md`](packet-capture-sop.md) | 要抓/分析網路流量 |
 | CTF 解題流程 | [`ctf-playbook.md`](ctf-playbook.md) | 比賽當下的節奏與賽後整理 |
-| 事件回應 IR | [`dfir-sop.md`](dfir-sop.md) | 被駭後的查證與善後（NIST 800-61） |
+| 事件回應 IR | [`dfir-sop.md`](dfir-sop.md) | 被駭後的查證與善後（NIST 800-61 r3） |
 | 惡意程式分析 | [`malware-analysis-sop.md`](malware-analysis-sop.md) | 拿到可疑樣本的分析流程 |
 | OT/ICS 評估 | [`ot-ics-sop.md`](ot-ics-sop.md) | 工控系統的保守評估流程 |
 | 被動偵查 OSINT | [`osint-sop.md`](osint-sop.md) | 只用公開資訊的偵查 |
+| 威脅建模 | [`threat-modeling.md`](threat-modeling.md) | 設計/規劃前系統化找威脅（STRIDE） |
+| 延伸數位鑑識 | [`forensics-extended.md`](forensics-extended.md) | 雲端/行動/網路鑑識與證據保全 |
+| 滲透報告範本 | [`report-template.md`](report-template.md) | 交付報告結構＋CVSS v4.0 評級 |
 
 ## ⚠️ 共同前提 / Gate
 

@@ -1,7 +1,7 @@
 # 能力覆蓋矩陣 / Capability Matrix
 
 > 這份庫「涵蓋到哪、還缺什麼」的全景圖。狀態：✅ 已有專檔｜🟡 概覽/片段｜⏳ 規劃中（Batch 2）。
-> 最後更新：2026-12-07（Batch 2 攻擊面補洞）。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
+> 最後更新：2026-12-07（Batch 7 冷門延伸，缺口全數補齊）。授權使用前提見 [`DISCLAIMER.md`](DISCLAIMER.md)。
 
 ## 一、既有核心能力（本任務前已建）
 
@@ -79,21 +79,9 @@
 | 工具專家角色（選型、完整性驗證、維護） | ✅ | [`roles/tool-specialist.md`](roles/tool-specialist.md) ＋ `sec-tool-specialist` | 全部 |
 | 法規合規角色（資安法 2025-12-01 施行版、個資法 2025 修正、刑法） | ✅ | [`roles/compliance-officer.md`](roles/compliance-officer.md) ＋ `sec-compliance-officer` | — |
 
-## 五、後續批次規劃中（⏳，尚未建檔）
+## 五、規劃清單狀態（全數完成 ✅）
 
-| 能力 | 狀態 | 預定檔案 | 備註 |
-|---|---|---|---|
-| DevSecOps（SAST/DAST/SCA/IaC） | ⏳ | `appsec/devsecops.md` | Semgrep、trivy config、gitleaks |
-| 行動 App 安全 | ⏳ | `appsec/mobile.md` | MobSF、Frida、jadx |
-| 供應鏈安全 | ⏳ | `appsec/supply-chain.md` | SBOM、Syft/Grype、Sigstore |
-| Web3 / 智能合約 | ⏳ | `appsec/web3.md` | Slither、Foundry |
-| AV/EDR 規避 | ⏳ | `red-team/evasion.md` | **僅概念＋偵測，不給繞過配方** |
-| IoT / 韌體 / RF-SDR | ⏳ | `tools/iot-firmware-rf.md` | binwalk v3、EMBA、RTL-SDR |
-| Fuzzing / 漏洞研究 | ⏳ | `tools/fuzzing.md` | AFL++、libFuzzer、boofuzz |
-| GRC 跨框架對照 | ⏳ | `compliance/framework-crosswalk.md` | CSF2.0/CIS8.1/ISO/資安法 |
-| 證照 / 學習路線 | ⏳ | `exams/cert-roadmap.md` | OSCP+/PNPT/eJPT＋藍隊平台 |
-| 滲透報告範本 | ⏳ | `sop/report-template.md` | CVSS v4.0、SysReptor |
-| 威脅建模 | ⏳ | `sop/threat-modeling.md` | STRIDE、Threat Dragon、pytm |
+> 盤點時列出的待建缺口，Batch 2–7 已全部建檔，無剩餘 ⏳ 項目。
 
 ## 六、Batch 2 攻擊面補洞新增（✅）
 
@@ -109,6 +97,86 @@
 | 硬體除錯與側通道 | ✅ | [`tools/hardware-sidechannel.md`](tools/hardware-sidechannel.md) | Hardware Security |
 | Web 進階：身分協定（OAuth/JWT/SAML）＋走私/快取/原型鏈 | ✅ | [`appsec/web-advanced-auth.md`](appsec/web-advanced-auth.md) | Web & Mobile Security |
 | 密碼學實作弱點＋後量子遷移(PQC) | ✅ | [`appsec/crypto-weaknesses.md`](appsec/crypto-weaknesses.md) | Applied Cryptography |
+
+## 七、Batch 3 應用安全與供應鏈新增（✅）
+
+> 對照 CyBOK v1.1 的 Software Security、Secure Software Lifecycle、Web & Mobile 等領域。實作步驟限授權或自有環境。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| 安全程式設計與程式碼審查（ASVS 5.0） | ✅ | [`appsec/secure-coding.md`](appsec/secure-coding.md) | Secure Software Lifecycle |
+| DevSecOps（SAST/DAST/SCA/IaC/secrets） | ✅ | [`appsec/devsecops.md`](appsec/devsecops.md) | Secure Software Lifecycle |
+| 供應鏈安全（SBOM/簽章/相依混淆） | ✅ | [`appsec/supply-chain.md`](appsec/supply-chain.md) | Secure Software Lifecycle |
+| 威脅建模（STRIDE/pytm） | ✅ | [`sop/threat-modeling.md`](sop/threat-modeling.md) | Security Operations & Incident Mgmt |
+| 行動 App 安全（MASVS/Frida） | ✅ | [`appsec/mobile.md`](appsec/mobile.md) | Web & Mobile Security |
+| Web3 / 智能合約 | ✅ | [`appsec/web3.md`](appsec/web3.md) | Software Security |
+| Fuzzing / 漏洞研究 | ✅ | [`tools/fuzzing.md`](tools/fuzzing.md) | Software Security |
+| AI/LLM 深化（Agent/MCP/對抗式 ML） | ✅ | [`appsec/ai-llm-security.md`](appsec/ai-llm-security.md)（深化節） | Web & Mobile / AML |
+
+## 八、Batch 4 藍隊營運新增（✅）
+
+> 對照 CyBOK v1.1 的 Security Operations & Incident Management。DFIR 已更新至 **NIST SP 800-61 Rev. 3（2025-04，CSF 2.0 重構）**。防禦導向，實作限自有環境。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| 威脅情資 CTI（STIX/TAXII、鑽石模型） | ✅ | [`blue-team/cti.md`](blue-team/cti.md) | Security Operations |
+| SOC / SIEM / 偵測工程 | ✅ | [`blue-team/soc-siem.md`](blue-team/soc-siem.md) | Security Operations |
+| SOAR 自動化回應 | ✅ | [`blue-team/soar.md`](blue-team/soar.md) | Security Operations |
+| 郵件安全（SPF/DKIM/DMARC/釣魚分析） | ✅ | [`blue-team/email-security.md`](blue-team/email-security.md) | Security Operations |
+| IAM 防禦（MFA/PAM/條件式存取） | ✅ | [`blue-team/iam-defense.md`](blue-team/iam-defense.md) | AAA |
+| 系統強化（CIS/STIG） | ✅ | [`blue-team/hardening.md`](blue-team/hardening.md) | OS & Virtualisation |
+| 網路架構與零信任（SP 800-207） | ✅ | [`blue-team/zero-trust.md`](blue-team/zero-trust.md) | Network Security |
+| 欺敵與蜜罐 | ✅ | [`blue-team/deception.md`](blue-team/deception.md) | Security Operations |
+| 勒索復原與備援（3-2-1-1-0、BCP/DR） | ✅ | [`blue-team/ransomware-recovery.md`](blue-team/ransomware-recovery.md) | Risk Management |
+| 延伸數位鑑識（雲/行動/證據保全） | ✅ | [`sop/forensics-extended.md`](sop/forensics-extended.md) | Forensics |
+| DFIR 更新至 NIST 800-61 Rev. 3 | ✅ | [`sop/dfir-sop.md`](sop/dfir-sop.md) | Security Operations |
+
+## 九、Batch 5 雲與底層深化新增（✅）
+
+> 對照 CyBOK v1.1 的 Distributed Systems、OS & Virtualisation、Network、Hardware、Cyber-Physical 等領域。實作限自有或授權環境。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| AWS 安全（IAM/S3/IMDS/稽核） | ✅ | [`cloud/aws.md`](cloud/aws.md) | Distributed Systems |
+| GCP 安全（服務帳號/IAM 繼承） | ✅ | [`cloud/gcp.md`](cloud/gcp.md) | Distributed Systems |
+| Azure/Entra 安全（角色/應用註冊） | ✅ | [`cloud/azure.md`](cloud/azure.md) | Distributed Systems / AAA |
+| 網路基礎設施（VPN/路由器/DNS/BGP） | ✅ | [`tools/network-devices.md`](tools/network-devices.md) | Network Security |
+| 虛擬化/沙箱逃逸 | ✅ | [`tools/virtualization-escape.md`](tools/virtualization-escape.md) | OS & Virtualisation |
+| 進階利用（kernel＋瀏覽器/JS 引擎） | ✅ | [`red-team/advanced-exploitation.md`](red-team/advanced-exploitation.md) | Software & Platform Security |
+| OS 內部機制（Windows/macOS） | ✅ | [`tools/os-internals.md`](tools/os-internals.md) | OS & Virtualisation |
+| 電信與行動網路（SS7/5G） | ✅ | [`tools/telecom-5g.md`](tools/telecom-5g.md) | Physical Layer & Telecom |
+| 車用安全（CAN/UDS） | ✅ | [`tools/automotive.md`](tools/automotive.md) | Cyber-Physical Systems |
+| AV/EDR 規避（僅概念＋偵測） | ✅ | [`red-team/evasion.md`](red-team/evasion.md) | Malware & Attack Tech |
+| OT/ICS 深化（IEC 62443＋被動偵測） | ✅ | [`tools/ot-ics.md`](tools/ot-ics.md) | Cyber-Physical Systems |
+
+## 十、Batch 6 GRC、法規與人新增（✅）
+
+> 對照 CyBOK v1.1 的 Law & Regulation、Risk Management & Governance、Human Factors、Privacy & Online Rights、Adversarial Behaviours。法規以官方最新條文為準。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| 台灣法規（刑法妨電/資安法/個資法） | ✅ | [`compliance/taiwan-law.md`](compliance/taiwan-law.md) | Law & Regulation |
+| 國際法規（GDPR/NIS2/CRA/DORA/PCI） | ✅ | [`compliance/intl-regulations.md`](compliance/intl-regulations.md) | Law & Regulation |
+| 風險管理（RMF/CSF2.0/ISO27005/FAIR） | ✅ | [`compliance/risk-management.md`](compliance/risk-management.md) | Risk Mgmt & Governance |
+| 框架對照（CSF×ISO×CIS） | ✅ | [`compliance/framework-crosswalk.md`](compliance/framework-crosswalk.md) | Risk Mgmt & Governance |
+| 隱私工程（去識別化/差分隱私/DPIA） | ✅ | [`compliance/privacy-engineering.md`](compliance/privacy-engineering.md) | Privacy & Online Rights |
+| 人因與資安意識 | ✅ | [`compliance/security-awareness.md`](compliance/security-awareness.md) | Human Factors |
+| 漏洞賞金與協同揭露 | ✅ | [`compliance/bug-bounty.md`](compliance/bug-bounty.md) | Law & Regulation |
+| 對手與網路犯罪生態 | ✅ | [`blue-team/adversary-ecosystem.md`](blue-team/adversary-ecosystem.md) | Adversarial Behaviours |
+| 資訊操作/認知作戰分析（FIMI） | ✅ | [`blue-team/influence-ops.md`](blue-team/influence-ops.md) | Adversarial Behaviours |
+| 滲透報告範本（CVSS v4.0） | ✅ | [`sop/report-template.md`](sop/report-template.md) | — |
+| 證照與學習路線 | ✅ | [`exams/cert-roadmap.md`](exams/cert-roadmap.md) | — |
+
+## 十一、Batch 7 冷門延伸新增（✅）
+
+> 對照 CyBOK v1.1 的 Formal Methods for Security、Cyber-Physical、Physical Layer 等，補齊長尾領域。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| 形式化方法與驗證 | ✅ | [`references/formal-methods.md`](references/formal-methods.md) | Formal Methods for Security |
+| 太空與衛星安全（GNSS/SatCom） | ✅ | [`tools/space-satellite.md`](tools/space-satellite.md) | Cyber-Physical / Physical Layer |
+| 遊戲安全與反作弊 | ✅ | [`tools/game-security.md`](tools/game-security.md) | Software Security |
+| OSINT 深化（SOCMINT/地理定位/影像鑑識） | ✅ | [`tools/osint.md`](tools/osint.md)（深化節） | Security Operations |
 
 ## 怎麼讀這張表 / How to use
 - 要備某個賽：看「競賽對應」欄挑檔。神盾盃特別補 AI/LLM 與 OT/ICS。

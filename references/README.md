@@ -5,6 +5,7 @@
 | 檔案 | 內容 |
 |---|---|
 | [`re-papers.md`](re-papers.md) | 逆向與漏洞發掘論文清單（8 類、seminal＋recent、附一手連結） |
+| [`formal-methods.md`](formal-methods.md) | 形式化方法與驗證（模型檢查/定理證明/協定驗證） |
 
 相關：
 - 逆向底層基礎與學習梯 [`../tools/re-foundations.md`](../tools/re-foundations.md)

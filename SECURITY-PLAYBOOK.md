@@ -28,17 +28,20 @@
 2. 列舉 Enumeration ─→ red-team/enumeration.md（服務/版本/帳號）
 3. 找破口 ──────────→ Web: ctf/web.md + sop/web-attack-sop.md
                        Web 進階(身分/走私): appsec/web-advanced-auth.md
+                       行動 App: appsec/mobile.md｜智能合約: appsec/web3.md
                        密碼學誤用: appsec/crypto-weaknesses.md
-                       API/雲/容器: appsec/、cloud/
+                       API/雲/容器: appsec/、cloud/（AWS/GCP/Azure 分檔）
+                       網路設備/VPN: tools/network-devices.md
                        無線/實體/硬體: tools/wireless.md、bluetooth-rf-sdr.md、physical-rfid.md、hardware-sidechannel.md
                        二進位/app 漏洞: 逆向/分析鏈 ↓
 4. 利用 Exploit ────→ ctf/pwn.md（記憶體利用）、tools/injection.md
+                       進階(kernel/瀏覽器/逃逸): red-team/advanced-exploitation.md、tools/virtualization-escape.md
 5. 提權 PrivEsc ────→ red-team/privilege-escalation.md
 6. 橫向 Lateral ────→ red-team/lateral-movement.md（pivoting）
                        AD: red-team/active-directory.md
                        憑證: red-team/credential-attacks.md
-7. 後滲透 / C2 ─────→ red-team/c2-post-exploitation.md
-8. 報告 Report ────→ sop/pentest-methodology.md 的報告段（CVSS、修補建議）
+7. 後滲透 / C2 ─────→ red-team/c2-post-exploitation.md（規避僅概念＋偵測: red-team/evasion.md）
+8. 報告 Report ────→ sop/report-template.md（CVSS v4.0、修補建議）
 ```
 
 ---
@@ -48,12 +51,17 @@
 企業縱深防禦總覽見 [`enterprise/defense.md`](enterprise/defense.md)；藍隊基礎見 [`blue-team/README.md`](blue-team/README.md)。
 
 ```
-1. 預防/強化 ──────→ enterprise/defense.md、compliance/（ISO27001/CVE 管理）
-2. 偵測/獵捕 ──────→ blue-team/threat-hunting.md（Sigma/ATT&CK/Atomic）
-3. 分流判斷 ──────→ blue-team/README.md（SIEM/EDR 告警）
-4. 事件回應 IR ───→ sop/dfir-sop.md + blue-team/dfir.md（NIST 800-61）
-5. 惡意程式分析 ──→ blue-team/malware-analysis.md + sop/malware-analysis-sop.md
-6. 情資/修補 ─────→ compliance/cve-vulnerability-mgmt.md、blue-team(CTI/MISP)
+0. 身分與架構 ────→ blue-team/iam-defense.md（身分邊界）、zero-trust.md（NIST 800-207）
+1. 預防/強化 ──────→ enterprise/defense.md、blue-team/hardening.md（CIS/STIG）、compliance/
+2. 情資驅動 ──────→ blue-team/cti.md（STIX/TAXII、ATT&CK 對應缺口）
+3. 偵測/獵捕 ──────→ blue-team/threat-hunting.md、soc-siem.md（SIEM/偵測工程/分流）
+4. 欺敵補強 ──────→ blue-team/deception.md（蜜罐/honeytoken，高信度告警）
+5. 事件回應 IR ───→ sop/dfir-sop.md + blue-team/dfir.md（NIST 800-61 r3 / CSF 2.0）
+6. 自動化回應 ────→ blue-team/soar.md（playbook，破壞性動作設人工關卡）
+7. 惡意程式分析 ──→ blue-team/malware-analysis.md + sop/malware-analysis-sop.md
+8. 鑑識 ──────────→ sop/forensics-extended.md（雲/行動/證據保全）
+9. 復原/韌性 ─────→ blue-team/ransomware-recovery.md（3-2-1-1-0、BCP/DR）
+10. 情資/修補回饋 ─→ compliance/cve-vulnerability-mgmt.md、blue-team/email-security.md（入口防護）
 ```
 
 ---
@@ -73,7 +81,7 @@
   惡意程式 ───────→ sop/malware-analysis-sop.md
 找漏洞 capstone ──→ sop/vuln-discovery-from-re-sop.md
                     （攻擊面→危險 sink→污點→可達→實驗室 PoC→揭露）
-技術工具箱 ───────→ sop/program-analysis-techniques.md
+技術工具箱 ───────→ sop/program-analysis-techniques.md、tools/fuzzing.md
                     （污點/符號執行/fuzzing/相似度/模擬/LLM 輔助）
 論文依據 ─────────→ references/re-papers.md
 實務練習 ─────────→ labs/re/（8 題自製＋外部進階路線）
@@ -99,8 +107,9 @@
 
 ## 貫穿全程的原則 / Cross-cutting
 
-- **合法第一**：主動對外動作前確認擁有或書面授權；野外漏洞 → [負責任揭露](compliance/responsible-disclosure.md)。
+- **合法第一**：主動對外動作前確認擁有或書面授權；法律邊界見 [`compliance/taiwan-law.md`](compliance/taiwan-law.md)；野外漏洞 → [負責任揭露](compliance/responsible-disclosure.md)、[賞金](compliance/bug-bounty.md)。
 - **先流程、後工具**：卡住時回來看這張圖與對應 SOP，別亂試工具。
+- **先建模、後動手**：設計或規劃攻防前先做威脅建模（[`sop/threat-modeling.md`](sop/threat-modeling.md)）；開發面安全見 [`appsec/secure-coding.md`](appsec/secure-coding.md)、[`appsec/devsecops.md`](appsec/devsecops.md)、[`appsec/supply-chain.md`](appsec/supply-chain.md)。
 - **留紀錄**：指令、時間、結果——給報告與藍隊對帳用。
 - **實驗室隔離**：惡意樣本與高風險操作一律在隔離 VM，見 [`tools/virtualization.md`](tools/virtualization.md)。
 - **能力現況**：哪些已建、哪些待補，見 [`CAPABILITY-MATRIX.md`](CAPABILITY-MATRIX.md)。

@@ -50,3 +50,15 @@ OT（Operational Technology，操作技術）＝控制實體設備的系統，�
 
 - [MITRE ATT&CK for ICS](https://attack.mitre.org/matrices/ics/)
 - [CISA ICS 資源](https://www.cisa.gov/topics/industrial-control-systems) · [awesome-industrial-control-system-security](https://github.com/hslatman/awesome-industrial-control-system-security)
+
+## 深化：標準與偵測 / Deepening — standards & detection
+
+- **IEC 62443**：工控資安的國際標準族（分區 zones/管道 conduits、安全等級 SL），是 OT 治理與採購的共同語言。
+- **ATT&CK for ICS**：工控專用的 TTP 矩陣，對應偵測與紫隊驗證。
+- **被動偵測**：用 **Zeek 的 ICS/OT 解析器**（Modbus/DNP3/S7 等）與專用 IDS（如 Malcolm、Security Onion）做**只讀**流量基線與異常偵測——OT 環境優先被動，主動掃描可能癱瘓老舊 PLC。
+- **分段**：OT/IT 之間用單向閘道（data diode）或嚴格防火牆分區，對照 IEC 62443 的 zones/conduits。
+
+| 參考 | 連結 |
+|---|---|
+| ATT&CK for ICS | [attack.mitre.org/matrices/ics](https://attack.mitre.org/matrices/ics/) |
+| Malcolm（CISA 網路流量分析，含 OT） | [github](https://github.com/cisagov/Malcolm) |
