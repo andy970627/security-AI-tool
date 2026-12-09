@@ -190,9 +190,91 @@ def make_net3():
     write_pcap("net3.pcap", recs)
 
 
+# ---------------------------------------------------------------------------
+# M2 協定逆向練習 — 沒有文件，從流量反推結構
+# ---------------------------------------------------------------------------
+
+# net4 — 未文件化二進位協定：magic + type + length 框架（練：切欄位、辨 type/length）
+def make_net4():
+    FLAG = b"NETLAB{framing_magic_type_length}"
+    parts = [FLAG[0:11], FLAG[11:22], FLAG[22:]]
+    def msg(t, flags, payload):
+        # 框架：magic(4) | type(1) | flags(1) | length(2 大端) | payload
+        return b"RVP1" + bytes([t, flags]) + struct.pack("!H", len(payload)) + payload
+    msgs = [msg(0x01, 0, b"hello"), msg(0x03, 0, parts[0]), msg(0x02, 0, b"PING!"),
+            msg(0x03, 0, parts[1]), msg(0x03, 0, parts[2]), msg(0x01, 0, b"bye")]
+    client, server = "10.1.1.2", "10.1.1.9"
+    cport, sport = 50010, 6000
+    recs, ts, ident, seq = [], 1700002000, 4000, 1
+    for i, m in enumerate(msgs):
+        seg = tcp_seg(client, server, cport, sport, seq, 1, 0x18, m)
+        recs.append(pcap_record(ts, i * 1000, eth(MAC_B, MAC_A, ip_hdr(client, server, 6, seg, ident))))
+        seq += len(m); ident += 1
+    write_pcap("net4.pcap", recs)
+
+
+# net5 — 每個封包尾端一個 checksum（練：差分分析辨出校驗和、用它挑真封包）
+def make_net5():
+    FLAG = b"NETLAB{trailing_sum_checksum_u8}"
+    frags = [FLAG[i:i + 8] for i in range(0, len(FLAG), 8)]
+    client, server = "192.168.9.5", "192.168.9.1"
+    def dgram(seq, payload, good=True):
+        # 格式：seq(2 大端) | payload | checksum(1) = payload 位元組和的低 8 bits
+        c = sum(payload) & 0xFF
+        if not good:
+            c = (c + 1) & 0xFF        # 誘餌：校驗和故意算錯
+        return struct.pack("!H", seq) + payload + bytes([c])
+    datagrams = [dgram(i, fr, True) for i, fr in enumerate(frags)]
+    datagrams.append(dgram(1, b"NOPE_abc", False))   # 誘餌：壞校驗和
+    datagrams.append(dgram(0, b"decoy_xy", False))
+    order = list(range(len(datagrams)))
+    random.Random(7).shuffle(order)
+    recs, ts, ident = [], 1700002100, 5000
+    for i, idx in enumerate(order):
+        seg = udp_seg(client, server, 41000, 8888, datagrams[idx])
+        recs.append(pcap_record(ts, i * 1000, eth(MAC_B, MAC_A, ip_hdr(client, server, 17, seg, ident))))
+        ident += 1
+    write_pcap("net5.pcap", recs)
+
+
+# net6 — 握手狀態機：雙向、依訊息型別（練：配對請求/回應、重建狀態機、挑對的型別）
+def make_net6():
+    FLAG = b"NETLAB{handshake_state_machine_ok}"
+    half = len(FLAG) // 2
+    p1, p2 = FLAG[:half], FLAG[half:]
+    client, server = "172.20.1.10", "172.20.1.2"
+    cport, sport = 50020, 7010
+    def msg(t, payload):
+        # 框架：type(1) | length(2 大端) | payload
+        return bytes([t]) + struct.pack("!H", len(payload)) + payload
+    flow = [
+        ("c", msg(0x10, b"HELLO")),
+        ("s", msg(0x11, b"nonce=abcd")),
+        ("c", msg(0x12, b"AUTH")),
+        ("s", msg(0x13, p1)),                                  # GRANT：flag 前半
+        ("c", msg(0x14, b"NEXT")),
+        ("s", msg(0x1F, b"NETLAB{if_you_took_this_youre_out}")),  # ERROR 誘餌（錯誤路徑）
+        ("s", msg(0x15, p2)),                                  # DATA：flag 後半
+        ("c", msg(0x16, b"BYE")),
+    ]
+    recs, ts, ident, cseq, sseq = [], 1700002200, 6000, 1, 1
+    for i, (d, m) in enumerate(flow):
+        if d == "c":
+            seg = tcp_seg(client, server, cport, sport, cseq, 1, 0x18, m); cseq += len(m)
+            frame = eth(MAC_B, MAC_A, ip_hdr(client, server, 6, seg, ident))
+        else:
+            seg = tcp_seg(server, client, sport, cport, sseq, 1, 0x18, m); sseq += len(m)
+            frame = eth(MAC_A, MAC_B, ip_hdr(server, client, 6, seg, ident))
+        recs.append(pcap_record(ts, i * 1000, frame)); ident += 1
+    write_pcap("net6.pcap", recs)
+
+
 if __name__ == "__main__":
-    print("Generating packet-dissection labs into pcaps/ ...")
+    print("Generating packet-dissection & protocol-RE labs into pcaps/ ...")
     make_net1()
     make_net2()
     make_net3()
+    make_net4()
+    make_net5()
+    make_net6()
     print("Done. 練習時只看 pcaps/，別讀這支產生器（它含答案）。")

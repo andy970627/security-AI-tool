@@ -1,13 +1,13 @@
-# 🔬 封包剖析實務練習 / Packet-Dissection Labs
+# 🔬 封包剖析 & 協定逆向實務練習 / Packet-Dissection & Protocol-RE Labs
 
-> 3 題自製練習，重點在**手讀原始位元組、自己寫 parser**（不是靠 Wireshark 按一按）。全部在本機離線解，不碰任何真實網路。深度講解見 [`../01-packet-dissection.md`](../01-packet-dissection.md)。
+> 6 題自製練習，重點在**手讀原始位元組、自己寫 parser**（不是靠 Wireshark 按一按）。net1–3 搭配 M1 封包剖析（[`../01-packet-dissection.md`](../01-packet-dissection.md)），net4–6 搭配 M2 協定逆向（[`../02-protocol-reverse.md`](../02-protocol-reverse.md)）。全部在本機離線解，不碰任何真實網路。
 > 這些 pcap 都是自製的假流量，不含惡意程式；但仍養成習慣：**不明來源的 pcap 先進 VM 再分析**（見 [`../../tools/virtualization.md`](../../tools/virtualization.md)）。
 
 ## 開始 / Setup
 
 ```bash
 cd network-track/labs
-python3 gen.py        # 產生 pcaps/net1.pcap net2.pcap net3.pcap（只需 Python 3 標準庫）
+python3 gen.py        # 產生 pcaps/net1.pcap … net6.pcap（只需 Python 3 標準庫）
 ```
 
 - ⚠️ **`gen.py` 裡寫死了每題的 flag ＝ 答案。練習時只開 `pcaps/`，別讀 `gen.py`。**（對稱於 [`../../labs/re/`](../../labs/re/) 的「只碰 bin、別讀 src」。）
@@ -22,8 +22,11 @@ python3 gen.py        # 產生 pcaps/net1.pcap net2.pcap net3.pcap（只需 Pyth
 | 1 | `pcaps/net1.pcap` | 明文自訂協定、flag 跨多包且夾雜其他連線 | pcap 容器 → 乙太/IPv4(IHL)/TCP(data offset) 逐層解、用五元組**分流**、依序**重組** |
 | 2 | `pcaps/net2.pcap` | UDP 上的二進位 **TLV** 協定（type/length/value） | 抽 UDP payload、手寫 **TLV parser**、大端 u16 長度、別被誘餌 type 騙 |
 | 3 | `pcaps/net3.pcap` | TCP **亂序**到達 + 單位元組 **XOR** 混淆 | 依 **seq** 重組、用已知明文破單位元組 XOR |
+| 4 | `pcaps/net4.pcap` | 未文件化二進位協定（**magic+type+length** 框架） | 逆出訊息框架、辨 length/type 欄位、抽特定型別訊息 |
+| 5 | `pcaps/net5.pcap` | 每封包尾端有**校驗和**，夾雜壞校驗的誘餌 | 差分分析辨出校驗和（payload 位元組和）、用它挑真封包再依序重組 |
+| 6 | `pcaps/net6.pcap` | 雙向**握手狀態機**、依訊息型別 | 分方向、配對請求/回應、依型別取 flag、避開 ERROR 誘餌 |
 
-> flag 格式一律 `NETLAB{...}`。解出來後可用 `tshark -r pcaps/netN.pcap` 對照你 parser 的結果。
+> net1–3＝M1 封包剖析；net4–6＝M2 協定逆向（沒有文件，從流量反推結構）。flag 格式一律 `NETLAB{...}`。解出來後可用 `tshark -r pcaps/netN.pcap` 對照你 parser 的結果。
 
 ## 提示 / Hints
 
@@ -48,9 +51,31 @@ python3 gen.py        # 產生 pcaps/net1.pcap net2.pcap net3.pcap（只需 Pyth
 3. 接好的 bytes 被同一個 byte XOR 過。單位元組 XOR 只有 256 種金鑰，用已知會出現的明文 `NETLAB{` 當 crib，逐一試 key 直到明文出現（本題 key=0x5A）。
 </details>
 
+<details><summary>Level 4 — 逆出二進位框架</summary>
+
+1. 把這條 TCP stream 的 payload 接起來看 hex。注意每隔一段就重複出現同樣 4 個 byte——那是訊息開頭的 magic。
+2. magic 之後幾個 byte 固定、一個像「剩餘長度」：試著把「magic(4)｜type(1)｜flags(1)｜length(2, 大端)｜payload[length]」套上去，看能不能整齊切出一則一則。
+3. 切好後，flag 在 type==0x03 的訊息裡（分三段），其他 type 是雜訊。把 0x03 的 payload 依序接起來。
+</details>
+
+<details><summary>Level 5 — 辨出校驗和</summary>
+
+1. 這些是 UDP datagram。開頭兩個 byte 像序號，最後一個 byte 每包都不同——可能是校驗和。
+2. 差分：拿掉頭尾，對中間 payload 試常見算法。這題 `最後一個 byte == (payload 所有位元組相加) & 0xFF`。
+3. 有幾個封包的校驗和對不上（誘餌）。只留校驗和正確的，依開頭序號排序，接起來就是 flag。
+</details>
+
+<details><summary>Level 6 — 重建握手狀態機</summary>
+
+1. 這是一來一回的雙向流量。先用 IP 來源把 client→server 和 server→client 分開。
+2. 每則訊息是 `type(1)｜length(2, 大端)｜payload`。把 server 回的訊息依型別列出來，會看到像 HELLO→CHALLENGE→AUTH→GRANT→DATA 的握手順序。
+3. flag 在 server 的 GRANT(0x13) 與 DATA(0x15) 兩則，依序接起來。type 0x1F 是走錯路徑才會收到的 ERROR，裡面的 `NETLAB{...}` 是誘餌，別拿。
+</details>
+
 ## 練完之後 / Next
 
 - 用真實樣本練同樣的手感：[Wireshark SampleCaptures](https://wiki.wireshark.org/SampleCaptures)、[Malware-Traffic-Analysis.net](https://www.malware-traffic-analysis.net/)（惡意樣本一律在 VM 內）。
 - 每題寫三行筆記：卡在哪、怎麼突破、下次先試什麼。
-- 下一步是 **M2 協定逆向**：當協定「沒有文件」時，怎麼從流量反推欄位邊界與狀態機（規劃中）。
+- 進階：把 net4–6 逆出的結構寫成 Wireshark Lua dissector 或 Kaitai `.ksy`，讓它可重複套（見 [`../02-protocol-reverse.md`](../02-protocol-reverse.md) §5）。
+- 下一步是 **M3 內網橫移內部機制**（Kerberos 票據結構、NTLM relay、BloodHound 圖論的封包視角，規劃中）。
 - 台灣賽事的 Forensics/封包題型對照見 [`../../exams/knowledge-tool-map.md`](../../exams/knowledge-tool-map.md)。

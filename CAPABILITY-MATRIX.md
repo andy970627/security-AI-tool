@@ -185,7 +185,7 @@
 | 模組 | 狀態 | 檔案 | CyBOK 領域 |
 |---|---|---|---|
 | M1 封包與協定剖析（深度＋3 題練習） | ✅ | [`network-track/01-packet-dissection.md`](network-track/01-packet-dissection.md)、[`network-track/labs/`](network-track/labs/) | Network Security / Forensics |
-| M2 協定逆向（無文件/二進位/IoT） | ⏳ | — | Network Security / Software Security |
+| M2 協定逆向（無文件/二進位/IoT＋3 題練習 net4–6） | ✅ | [`network-track/02-protocol-reverse.md`](network-track/02-protocol-reverse.md)、[`network-track/labs/`](network-track/labs/) | Network Security / Software Security |
 | M3 內網橫移內部機制（Kerberos/relay/BloodHound/pivot 封包視角） | ⏳ | — | Network Security / AAA |
 | M4 流量分析與偵測（NetFlow/Zeek/Suricata/JA3） | ⏳ | — | Security Operations |
 | M5 底層與無線（VLAN hop/ARP-DNS 欺騙/802.1X） | ⏳ | — | Network Security / Physical Layer |
