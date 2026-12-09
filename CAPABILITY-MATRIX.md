@@ -178,6 +178,29 @@
 | 遊戲安全與反作弊 | ✅ | [`tools/game-security.md`](tools/game-security.md) | Software Security |
 | OSINT 深化（SOCMINT/地理定位/影像鑑識） | ✅ | [`tools/osint.md`](tools/osint.md)（深化節） | Security Operations |
 
+## 十二、深度網路拆解專修 track（Deep Network Dissection，分批建置中）
+
+> 既有的網路相關頁面（[`tools/network-packet.md`](tools/network-packet.md)、[`red-team/lateral-movement.md`](red-team/lateral-movement.md)、[`blue-team/threat-hunting.md`](blue-team/threat-hunting.md) 等）是**廣度**；這條 track 疊上**深度層**：逐欄位拆、手寫 parser、協定逆向、內網機制與流量偵測。入口 [`network-track/README.md`](network-track/README.md)。
+
+| 模組 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| M1 封包與協定剖析（深度＋3 題練習） | ✅ | [`network-track/01-packet-dissection.md`](network-track/01-packet-dissection.md)、[`network-track/labs/`](network-track/labs/) | Network Security / Forensics |
+| M2 協定逆向（無文件/二進位/IoT＋3 題練習 net4–6） | ✅ | [`network-track/02-protocol-reverse.md`](network-track/02-protocol-reverse.md)、[`network-track/labs/`](network-track/labs/) | Network Security / Software Security |
+| M3 內網橫移內部機制（Kerberos/relay/BloodHound/pivot 封包視角＋net7） | ✅ | [`network-track/03-lateral-internals.md`](network-track/03-lateral-internals.md) | Network Security / AAA |
+| M4 流量分析與偵測（NetFlow/Zeek/Suricata/JA3＋net8） | ✅ | [`network-track/04-traffic-detection.md`](network-track/04-traffic-detection.md) | Security Operations |
+| M5 底層與無線（VLAN hop/ARP-DNS 欺騙/802.1X＋net9） | ✅ | [`network-track/05-l2-wireless.md`](network-track/05-l2-wireless.md) | Network Security / Physical Layer |
+| M6 加密流量（TLS 逐欄位/授權 MITM/指紋化＋net10） | ✅ | [`network-track/06-encrypted-traffic.md`](network-track/06-encrypted-traffic.md) | Network Security / Cryptography |
+
+## 十三、架構審查專修 track（Architecture Review，獨立 track）
+
+> 訂出底層架構與寫法規範，並做成可操作的審查清單＋評分表，用來**判讀任一專案的架構是否合理**（安全架構審查）。與既有 appsec/ 做法頁不重疊——把它們收斂成可判讀的準則與評分法。入口 [`architecture-review/README.md`](architecture-review/README.md)。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| 底層架構與寫法規範（八領域合理訊號/反模式） | ✅ | [`architecture-review/01-principles.md`](architecture-review/01-principles.md) | Secure Software Lifecycle / Software Security |
+| 可操作架構審查清單＋評分表（0/1/2＋否決規則＋走查範例） | ✅ | [`architecture-review/02-review-checklist.md`](architecture-review/02-review-checklist.md) | Secure Software Lifecycle |
+| 各領域語言別細目／ASVS 逐條對照 | ⏳ | — | Software Security |
+
 ## 怎麼讀這張表 / How to use
 - 要備某個賽：看「競賽對應」欄挑檔。神盾盃特別補 AI/LLM 與 OT/ICS。
 - 要補能力：⏳ 的就是還沒做的，依優先序逐批建。
