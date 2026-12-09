@@ -191,6 +191,16 @@
 | M5 底層與無線（VLAN hop/ARP-DNS 欺騙/802.1X） | ⏳ | — | Network Security / Physical Layer |
 | M6 加密流量（TLS 逐欄位/授權 MITM/指紋化） | ⏳ | — | Network Security / Cryptography |
 
+## 十三、架構審查專修 track（Architecture Review，獨立 track）
+
+> 訂出底層架構與寫法規範，並做成可操作的審查清單＋評分表，用來**判讀任一專案的架構是否合理**（安全架構審查）。與既有 appsec/ 做法頁不重疊——把它們收斂成可判讀的準則與評分法。入口 [`architecture-review/README.md`](architecture-review/README.md)。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| 底層架構與寫法規範（八領域合理訊號/反模式） | ✅ | [`architecture-review/01-principles.md`](architecture-review/01-principles.md) | Secure Software Lifecycle / Software Security |
+| 可操作架構審查清單＋評分表（0/1/2＋否決規則＋走查範例） | ✅ | [`architecture-review/02-review-checklist.md`](architecture-review/02-review-checklist.md) | Secure Software Lifecycle |
+| 各領域語言別細目／ASVS 逐條對照 | ⏳ | — | Software Security |
+
 ## 怎麼讀這張表 / How to use
 - 要備某個賽：看「競賽對應」欄挑檔。神盾盃特別補 AI/LLM 與 OT/ICS。
 - 要補能力：⏳ 的就是還沒做的，依優先序逐批建。

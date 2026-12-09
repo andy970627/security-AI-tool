@@ -14,6 +14,7 @@
 | 備某個競賽 | [`exams/knowledge-tool-map.md`](exams/knowledge-tool-map.md) |
 | 多人／多角色分工（紅/藍/紫隊、指揮） | [角色分工](#角色分工--roles)＋[`roles/README.md`](roles/README.md) |
 | 很深度地拆解網路／逆向協定／看懂內網機制 | [深度網路拆解 track](network-track/README.md)（封包逐欄位、手寫 parser、協定逆向、橫移機制、流量偵測） |
+| 判讀一個專案的架構合不合理（安全架構審查） | [架構審查 track](architecture-review/README.md)（底層架構規範＋可操作審查清單與評分表） |
 
 ---
 
@@ -112,7 +113,7 @@
 
 - **合法第一**：主動對外動作前確認擁有或書面授權；法律邊界見 [`compliance/taiwan-law.md`](compliance/taiwan-law.md)；野外漏洞 → [負責任揭露](compliance/responsible-disclosure.md)、[賞金](compliance/bug-bounty.md)。
 - **先流程、後工具**：卡住時回來看這張圖與對應 SOP，別亂試工具。
-- **先建模、後動手**：設計或規劃攻防前先做威脅建模（[`sop/threat-modeling.md`](sop/threat-modeling.md)）；開發面安全見 [`appsec/secure-coding.md`](appsec/secure-coding.md)、[`appsec/devsecops.md`](appsec/devsecops.md)、[`appsec/supply-chain.md`](appsec/supply-chain.md)。
+- **先建模、後動手**：設計或規劃攻防前先做威脅建模（[`sop/threat-modeling.md`](sop/threat-modeling.md)）；開發面安全見 [`appsec/secure-coding.md`](appsec/secure-coding.md)、[`appsec/devsecops.md`](appsec/devsecops.md)、[`appsec/supply-chain.md`](appsec/supply-chain.md)。要判讀一個專案的架構是否合理（分層/邊界/機密/相依等結構層面）見 [`architecture-review/`](architecture-review/README.md)。
 - **留紀錄**：指令、時間、結果——給報告與藍隊對帳用。
 - **實驗室隔離**：惡意樣本與高風險操作一律在隔離 VM，見 [`tools/virtualization.md`](tools/virtualization.md)。
 - **能力現況**：哪些已建、哪些待補，見 [`CAPABILITY-MATRIX.md`](CAPABILITY-MATRIX.md)。
