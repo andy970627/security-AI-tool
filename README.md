@@ -46,6 +46,8 @@ This repository is for education, CTF, **authorized** penetration testing, and d
 | 你想做的事 | 去哪裡 |
 |---|---|
 | 打某類 CTF 題 | [`ctf/`](ctf/) 對應題型 + [`sop/ctf-playbook.md`](sop/ctf-playbook.md) |
+| 打一場完整 CTF（賽前到覆盤） | [`sop/competition-solving-sop.md`](sop/competition-solving-sop.md) |
+| 練歷屆最難題（含本機重現） | [`ctf/hardest/`](ctf/hardest/) |
 | 做一次授權滲透測試 | [`sop/pentest-methodology.md`](sop/pentest-methodology.md) + [`tools/`](tools/) + [`red-team/`](red-team/) |
 | 分析可疑程式（逆向） | [`sop/reverse-engineering-sop.md`](sop/reverse-engineering-sop.md) + [`tools/reverse-engineering.md`](tools/reverse-engineering.md) + [`tools/virtualization.md`](tools/virtualization.md) |
 | 打底層基礎（架構/ABI/記憶體/緩解） | [`tools/re-foundations.md`](tools/re-foundations.md) |

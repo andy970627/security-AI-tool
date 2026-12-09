@@ -18,7 +18,11 @@
 | **Forensics** | 鑑識：封包、記憶體、隱寫 | [`forensics.md`](forensics.md) |
 | **Misc** | 雜項：OSINT、腳本、跳脫沙箱 | [`misc.md`](misc.md) |
 
-> 完整解題流程見 [`../sop/ctf-playbook.md`](../sop/ctf-playbook.md)。
+> 完整解題流程見 [`../sop/ctf-playbook.md`](../sop/ctf-playbook.md)；從報名到覆盤的完整作戰流程見 [`../sop/competition-solving-sop.md`](../sop/competition-solving-sop.md)。
+
+## 歷屆最難題重解 / Hardest problems
+
+各類別**公認最難題**的手法拆解、官方來源、難度依據，以及可直接改用的**本機重現解題骨架**（6 類 8 題全驗證），見 [`hardest/`](hardest/)。
 
 ## 環境建置 / Setup
 
