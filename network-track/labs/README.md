@@ -1,13 +1,13 @@
-# 🔬 封包剖析 & 協定逆向實務練習 / Packet-Dissection & Protocol-RE Labs
+# 🔬 網路拆解實務練習 / Network-Track Labs
 
-> 6 題自製練習，重點在**手讀原始位元組、自己寫 parser**（不是靠 Wireshark 按一按）。net1–3 搭配 M1 封包剖析（[`../01-packet-dissection.md`](../01-packet-dissection.md)），net4–6 搭配 M2 協定逆向（[`../02-protocol-reverse.md`](../02-protocol-reverse.md)）。全部在本機離線解，不碰任何真實網路。
+> 10 題自製練習，重點在**手讀原始位元組、自己寫 parser / 偵測邏輯**（不是靠 Wireshark 按一按）。全部在本機離線解，不碰任何真實網路。對應模組：net1–3＝M1 封包剖析（[`../01-packet-dissection.md`](../01-packet-dissection.md)）；net4–6＝M2 協定逆向（[`../02-protocol-reverse.md`](../02-protocol-reverse.md)）；net7–10＝M3–M6 的**防禦向**分析（NTLMSSP 解析、beacon 偵測、ARP 欺騙偵測、TLS 握手剖析）。
 > 這些 pcap 都是自製的假流量，不含惡意程式；但仍養成習慣：**不明來源的 pcap 先進 VM 再分析**（見 [`../../tools/virtualization.md`](../../tools/virtualization.md)）。
 
 ## 開始 / Setup
 
 ```bash
 cd network-track/labs
-python3 gen.py        # 產生 pcaps/net1.pcap … net6.pcap（只需 Python 3 標準庫）
+python3 gen.py        # 產生 pcaps/net1.pcap … net10.pcap（只需 Python 3 標準庫）
 ```
 
 - ⚠️ **`gen.py` 裡寫死了每題的 flag ＝ 答案。練習時只開 `pcaps/`，別讀 `gen.py`。**（對稱於 [`../../labs/re/`](../../labs/re/) 的「只碰 bin、別讀 src」。）
@@ -25,8 +25,12 @@ python3 gen.py        # 產生 pcaps/net1.pcap … net6.pcap（只需 Python 3 �
 | 4 | `pcaps/net4.pcap` | 未文件化二進位協定（**magic+type+length** 框架） | 逆出訊息框架、辨 length/type 欄位、抽特定型別訊息 |
 | 5 | `pcaps/net5.pcap` | 每封包尾端有**校驗和**，夾雜壞校驗的誘餌 | 差分分析辨出校驗和（payload 位元組和）、用它挑真封包再依序重組 |
 | 6 | `pcaps/net6.pcap` | 雙向**握手狀態機**、依訊息型別 | 分方向、配對請求/回應、依型別取 flag、避開 ERROR 誘餌 |
+| 7 | `pcaps/net7.pcap` | **NTLMSSP** Type 1/2/3（M3，防禦向） | 掃 magic、辨 message type、解 **SecurityBuffer**（len/offset）取欄位 |
+| 8 | `pcaps/net8.pcap` | 雜訊中的週期性 **C2 beacon**（M4，防禦向） | 依 (src,dst) 分組、算連線間隔**變異係數**找最規律者 |
+| 9 | `pcaps/net9.pcap` | **ARP 欺騙**與其造成的 MITM（M5，防禦向） | 解 ARP、找一 IP↔兩 MAC 衝突、認攻擊者、讀被導向的明文 |
+| 10 | `pcaps/net10.pcap` | **TLS ClientHello** 逐欄位（M6，防禦向） | record→handshake→extensions(TLV)，抽 SNI/套件、取廠商 ext |
 
-> net1–3＝M1 封包剖析；net4–6＝M2 協定逆向（沒有文件，從流量反推結構）。flag 格式一律 `NETLAB{...}`。解出來後可用 `tshark -r pcaps/netN.pcap` 對照你 parser 的結果。
+> net1–3＝M1 封包剖析；net4–6＝M2 協定逆向；net7–10＝M3–M6 防禦向分析。flag 格式一律 `NETLAB{...}`。解出來後可用 `tshark -r pcaps/netN.pcap` 對照你 parser 的結果。
 
 ## 提示 / Hints
 
@@ -72,10 +76,39 @@ python3 gen.py        # 產生 pcaps/net1.pcap … net6.pcap（只需 Python 3 �
 3. flag 在 server 的 GRANT(0x13) 與 DATA(0x15) 兩則，依序接起來。type 0x1F 是走錯路徑才會收到的 ERROR，裡面的 `NETLAB{...}` 是誘餌，別拿。
 </details>
 
+<details><summary>Level 7 — 解 NTLMSSP SecurityBuffer（防禦向）</summary>
+
+1. 在 TCP payload 裡找 magic `NTLMSSP\x00`。它之後的第 8 個 byte 起是 message type（小端 u32）：1=Negotiate、2=Challenge、3=Authenticate。
+2. Type 3 裡每個欄位是一個 SecurityBuffer＝`len(u16 小端)｜maxlen(u16)｜offset(u32, 自訊息起算)`。UserName 欄位固定在訊息 offset 36。
+3. 讀出 UserName 的 len 與 offset，到該位置取字串、用 UTF-16LE 解碼就是 flag。（體會：domain/user/workstation 都明文可讀，正是 relay 能成立的背景。）
+</details>
+
+<details><summary>Level 8 — 找週期性 beacon（防禦向）</summary>
+
+1. 看不出內容也沒關係——這題靠**時間**。把封包依 (來源IP, 目的IP) 分組，記下每組的封包時間（pcap record 的時間戳）。
+2. 對每組算相鄰時間的間隔，再算間隔的**變異係數**（標準差 ÷ 平均）。正常使用者很不規律（係數大），C2 心跳很規律（係數接近 0）。
+3. 取封包數夠多且係數最小的那組＝beacon；把它的 payload 依時間接起來就是 flag。
+</details>
+
+<details><summary>Level 9 — 偵測 ARP 欺騙（防禦向）</summary>
+
+1. 挑出 ARP 封包（EtherType `0x0806`）。ARP reply（opcode 2）裡 sender IP ↔ sender MAC 是一組宣稱。
+2. 建 IP→MAC 對應表；若某個 IP（這題是閘道 192.168.0.1）對到**兩個不同 MAC**，就是欺騙。sender IP==target IP 的 gratuitous reply 來自攻擊者。
+3. 之後有一個「victim→閘道 IP」的明文封包，乙太目的地卻是攻擊者 MAC（流量被導走）。讀它的 payload 就拿到被竊的 flag。
+</details>
+
+<details><summary>Level 10 — 拆 TLS ClientHello（防禦向）</summary>
+
+1. TCP payload 是一個 TLS record：`type(1)=0x16｜version(2)｜length(2 大端)`，之後是 handshake。
+2. handshake：`type(1)=0x01(ClientHello)｜length(3)`，body 依序是 client_version(2)、random(32)、session_id(len 前綴)、cipher_suites(2-byte 長度前綴)、compression(1-byte 長度前綴)、extensions(2-byte 長度前綴)。
+3. extensions 是一串 TLV（`type(u16)｜len(u16)｜data`）。SNI 在 type `0x0000`、flag 在廠商 type `0xFF01`。走到它取 data 即可。
+</details>
+
 ## 練完之後 / Next
 
 - 用真實樣本練同樣的手感：[Wireshark SampleCaptures](https://wiki.wireshark.org/SampleCaptures)、[Malware-Traffic-Analysis.net](https://www.malware-traffic-analysis.net/)（惡意樣本一律在 VM 內）。
 - 每題寫三行筆記：卡在哪、怎麼突破、下次先試什麼。
 - 進階：把 net4–6 逆出的結構寫成 Wireshark Lua dissector 或 Kaitai `.ksy`，讓它可重複套（見 [`../02-protocol-reverse.md`](../02-protocol-reverse.md) §5）。
-- 下一步是 **M3 內網橫移內部機制**（Kerberos 票據結構、NTLM relay、BloodHound 圖論的封包視角，規劃中）。
+- net7–10 練的是**防禦向**手感：看得懂結構，才寫得出對的偵測。接著用真實樣本練同樣的事：[Malware-Traffic-Analysis.net](https://www.malware-traffic-analysis.net/)（惡意流量一律在 VM 內分析）。
+- 六個深度模組（M1–M6）皆已建置；延伸方向見各模組頁的「深入」。
 - 台灣賽事的 Forensics/封包題型對照見 [`../../exams/knowledge-tool-map.md`](../../exams/knowledge-tool-map.md)。

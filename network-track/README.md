@@ -18,10 +18,10 @@
 |---|---|---|---|---|
 | **M1** | [封包與協定剖析](01-packet-dissection.md) | pcap 容器、TCP/IP 逐層逐欄位、手寫 parser、tshark 欄位抽取、Scapy 剖析、串流重組 | [`tools/network-packet.md`](../tools/network-packet.md)、[`sop/packet-capture-sop.md`](../sop/packet-capture-sop.md)、[`ctf/forensics.md`](../ctf/forensics.md) | ✅ 本批 |
 | **M2** | [協定逆向](02-protocol-reverse.md) | 無文件/二進位/IoT 協定：從流量反推框架、欄位邊界、endianness、長度/型別/校驗和、重建狀態機 | （本庫尚無，新建）；韌體面見 [`sop/firmware-re-sop.md`](../sop/firmware-re-sop.md) | ✅ 本批 |
-| **M3** | 內網橫移內部機制 | Kerberos 票據結構、NTLM relay/coercion 原理、BloodHound 圖論、pivoting/tunneling 的封包視角 | [`red-team/lateral-movement.md`](../red-team/lateral-movement.md)、[`active-directory.md`](../red-team/active-directory.md)、[`credential-attacks.md`](../red-team/credential-attacks.md) | ⏳ 規劃 |
-| **M4** | 流量分析與偵測 | NetFlow/IPFIX、Zeek/Suricata、C2 beaconing 與隧道的統計特徵、JA3/JA4、加密下的偵測 | [`blue-team/threat-hunting.md`](../blue-team/threat-hunting.md)（偏主機/Sigma）、[`soc-siem.md`](../blue-team/soc-siem.md) | ⏳ 規劃 |
-| **M5** | 底層與無線 | L2 攻擊機制：VLAN hopping、ARP/DNS 欺騙、STP、802.1X/NAC 繞過的原理與偵測 | [`tools/wireless.md`](../tools/wireless.md)（Wi-Fi）、[`network-devices.md`](../tools/network-devices.md)（DNS/BGP/邊界） | ⏳ 規劃 |
-| **M6** | 加密流量 | TLS 握手逐欄位、憑證鏈、授權環境 MITM 的機制、指紋化（JA3/JA4/HASSH）、看得見什麼看不見什麼 | [`sop/packet-capture-sop.md` §5](../sop/packet-capture-sop.md)、[`appsec/crypto-weaknesses.md`](../appsec/crypto-weaknesses.md) | ⏳ 規劃 |
+| **M3** | [內網橫移內部機制](03-lateral-internals.md) | Kerberos 票據結構、NTLM relay/coercion 原理、BloodHound 圖論、pivoting/tunneling 的封包視角 | [`red-team/lateral-movement.md`](../red-team/lateral-movement.md)、[`active-directory.md`](../red-team/active-directory.md)、[`credential-attacks.md`](../red-team/credential-attacks.md) | ✅ 本批 |
+| **M4** | [流量分析與偵測](04-traffic-detection.md) | NetFlow/IPFIX、Zeek/Suricata、C2 beaconing 與隧道的統計特徵、JA3/JA4、加密下的偵測 | [`blue-team/threat-hunting.md`](../blue-team/threat-hunting.md)（偏主機/Sigma）、[`soc-siem.md`](../blue-team/soc-siem.md) | ✅ 本批 |
+| **M5** | [底層與無線](05-l2-wireless.md) | L2 攻擊機制：VLAN hopping、ARP/DNS 欺騙、STP、802.1X/NAC 繞過的原理與偵測 | [`tools/wireless.md`](../tools/wireless.md)（Wi-Fi）、[`network-devices.md`](../tools/network-devices.md)（DNS/BGP/邊界） | ✅ 本批 |
+| **M6** | [加密流量](06-encrypted-traffic.md) | TLS 握手逐欄位、憑證鏈、授權環境 MITM 的機制、指紋化（JA3/JA4/HASSH）、看得見什麼看不見什麼 | [`sop/packet-capture-sop.md` §5](../sop/packet-capture-sop.md)、[`appsec/crypto-weaknesses.md`](../appsec/crypto-weaknesses.md) | ✅ 本批 |
 
 > 做法：分批推進，每批（一個模組的深度內容＋對應練習）完成就開草稿 PR 停下給你審，再接下一批。
 
@@ -41,4 +41,4 @@
 
 ## 練習 / Labs
 
-目前提供 6 題自製練習，重點在**手讀原始位元組、自己寫 parser**：net1–3（M1）pcap 容器 → 乙太/IP/TCP 逐層 → 單一 stream 過濾與依序重組 → 自訂 TLV 二進位協定 → 亂序重組＋破單位元組 XOR；net4–6（M2）逆出未文件化框架（magic+type+length）→ 辨出尾端校驗和挑真封包 → 重建握手狀態機。題目、三層提示、解答走查見 [`labs/README.md`](labs/README.md)，全部已在本機驗證可解。
+目前提供 10 題自製練習，重點在**手讀原始位元組、自己寫 parser / 偵測邏輯**：net1–3（M1）pcap 容器→逐層→分流重組→TLV→亂序＋XOR；net4–6（M2）逆框架→辨校驗和→重建狀態機；net7–10（M3–M6，**防禦向**）解 NTLMSSP SecurityBuffer→用時間型態抓 C2 beacon→偵測 ARP 欺騙與 MITM→手拆 TLS ClientHello。題目、三層提示、解答走查見 [`labs/README.md`](labs/README.md)，全部已在本機驗證可解。

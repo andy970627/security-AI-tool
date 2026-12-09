@@ -269,12 +269,164 @@ def make_net6():
     write_pcap("net6.pcap", recs)
 
 
+# ---------------------------------------------------------------------------
+# M3 內網橫移（防禦向）— net7：手剖 NTLMSSP Type 1/2/3，從 SecurityBuffer 讀欄位
+# NTLMSSP 欄位（SecurityBuffer）= len(u16 小端) | maxlen(u16 小端) | offset(u32 小端, 自訊息起算)
+# ---------------------------------------------------------------------------
+def make_net7():
+    FLAG = b"NETLAB{ntlmssp_security_buffer}"
+    def sb(buf, offset):
+        return struct.pack("<HHI", len(buf), len(buf), offset)
+    sig = b"NTLMSSP\x00"
+    flags = struct.pack("<I", 0x00088207)
+
+    # Type 1 NEGOTIATE（client→server）：最小欄位
+    t1 = sig + struct.pack("<I", 1) + flags + sb(b"", 32) + sb(b"", 32)
+
+    # Type 2 CHALLENGE（server→client）：含 8-byte server challenge（nonce）；TargetName 是誘餌
+    target = "DECOY-DOMAIN".encode("utf-16-le")
+    t2_hdr_len = 48
+    t2 = (sig + struct.pack("<I", 2) + sb(target, t2_hdr_len) + flags
+          + b"\x01\x02\x03\x04\x05\x06\x07\x08"   # server challenge
+          + b"\x00" * 8                            # reserved
+          + sb(b"", t2_hdr_len + len(target)))     # TargetInfo（空）
+    assert len(t2) == t2_hdr_len
+    t2 += target
+
+    # Type 3 AUTHENTICATE（client→server）：UserName 欄位放 flag（練 SecurityBuffer 解析）
+    dom = "LAB".encode("utf-16-le")
+    usr = FLAG.decode().encode("utf-16-le")  # ← 目標欄位
+    wks = "WS01".encode("utf-16-le")
+    lm, nt = b"\x00" * 24, b"\x11" * 24
+    hdr = 64
+    off = hdr
+    lm_o = off; off += len(lm)
+    nt_o = off; off += len(nt)
+    dom_o = off; off += len(dom)
+    usr_o = off; off += len(usr)
+    wks_o = off; off += len(wks)
+    sk_o = off
+    t3 = (sig + struct.pack("<I", 3)
+          + sb(lm, lm_o) + sb(nt, nt_o) + sb(dom, dom_o)
+          + sb(usr, usr_o) + sb(wks, wks_o) + sb(b"", sk_o) + flags)
+    assert len(t3) == hdr
+    t3 += lm + nt + dom + usr + wks
+
+    client, server = "10.3.3.20", "10.3.3.10"   # SMB 445
+    cport, sport = 50030, 445
+    recs, ts, ident, cseq, sseq = [], 1700003000, 7000, 1, 1
+    flow = [("c", t1), ("s", t2), ("c", t3)]
+    for i, (d, m) in enumerate(flow):
+        if d == "c":
+            seg = tcp_seg(client, server, cport, sport, cseq, 1, 0x18, m); cseq += len(m)
+            frame = eth(MAC_B, MAC_A, ip_hdr(client, server, 6, seg, ident))
+        else:
+            seg = tcp_seg(server, client, sport, cport, sseq, 1, 0x18, m); sseq += len(m)
+            frame = eth(MAC_A, MAC_B, ip_hdr(server, client, 6, seg, ident))
+        recs.append(pcap_record(ts, i * 1000, frame)); ident += 1
+    write_pcap("net7.pcap", recs)
+
+
+# ---------------------------------------------------------------------------
+# M4 流量偵測（防禦向）— net8：雜訊中找週期性 beacon（用時間型態，非內容）
+# ---------------------------------------------------------------------------
+def make_net8():
+    FLAG = b"NETLAB{periodic_beacon_detected}"
+    rnd = random.Random(123)
+    frags = [FLAG[i:i + 7] for i in range(0, len(FLAG), 7)]
+    client, c2 = "10.4.4.50", "10.4.4.200"
+    base = 1700004000
+    pkts = []
+    # beacon：固定 ~60s 間隔、低抖動，payload 帶 flag 片段
+    for i, fr in enumerate(frags):
+        ts = base + i * 60 + rnd.randint(-2, 2)
+        pkts.append((ts, client, c2, 50040, 443, fr))
+    # 雜訊：多組 src/dst、不規律時間、誘餌 payload
+    srcs = ["10.4.4.51", "10.4.4.52", "10.4.4.53"]
+    dsts = ["93.184.216.34", "142.250.0.14", "20.1.2.3"]
+    t = base
+    for _ in range(18):
+        t += rnd.randint(1, 120)
+        pkts.append((t, rnd.choice(srcs), rnd.choice(dsts),
+                     rnd.randint(40000, 60000), rnd.choice([80, 443, 53]), b"GET /x\r\n"))
+    pkts.sort(key=lambda x: x[0])
+    recs, ident = [], 8000
+    for ts, s, d, sp, dp, pl in pkts:
+        seg = tcp_seg(s, d, sp, dp, 1, 1, 0x18, pl)
+        recs.append(pcap_record(ts, 0, eth(MAC_B, MAC_A, ip_hdr(s, d, 6, seg, ident))))
+        ident += 1
+    write_pcap("net8.pcap", recs)
+
+
+# ---------------------------------------------------------------------------
+# M5 底層與無線（防禦向）— net9：偵測 ARP 欺騙（一 IP↔兩 MAC），看它如何造成 MITM
+# ARP(28B)：htype|ptype|hlen|plen|opcode|sha(6)|spa(4)|tha(6)|tpa(4)；EtherType 0x0806
+# ---------------------------------------------------------------------------
+def make_net9():
+    FLAG = b"NETLAB{arp_spoof_enables_mitm}"
+    GW, VIC = "192.168.0.1", "192.168.0.50"
+    MAC_GW, MAC_ATK, MAC_VIC = "02:00:00:aa:aa:01", "02:00:00:ee:ee:66", "02:00:00:bb:bb:50"
+    BCAST = "ff:ff:ff:ff:ff:ff"
+    def arp(op, sha, spa, tha, tpa):
+        return (struct.pack("!HHBBH", 1, 0x0800, 6, 4, op)
+                + mac(sha) + ipv4(spa) + mac(tha) + ipv4(tpa))
+    recs, ts, ident = [], 1700005000, 9000
+    def add(dst, src, l3payload, ethertype, i):
+        recs.append(pcap_record(ts, i * 1000, eth(dst, src, l3payload, ethertype)))
+    # 1 victim 問 gateway 的 MAC（request）
+    add(BCAST, MAC_VIC, arp(1, MAC_VIC, VIC, "00:00:00:00:00:00", GW), 0x0806, 0)
+    # 2 合法 gateway 回應（reply，target=victim）
+    add(MAC_VIC, MAC_GW, arp(2, MAC_GW, GW, MAC_VIC, VIC), 0x0806, 1)
+    # 3-4 攻擊者 gratuitous reply：宣稱 gateway IP 是自己（target_ip==sender_ip）
+    for k in range(2):
+        add(BCAST, MAC_ATK, arp(2, MAC_ATK, GW, MAC_ATK, GW), 0x0806, 2 + k)
+        ident += 1
+    # 5 中毒後：victim→gateway IP 的明文封包，乙太卻送到攻擊者 MAC（MITM）
+    http = (b"POST /login HTTP/1.1\r\nHost: portal.lab\r\n\r\n"
+            b"user=admin&token=" + FLAG)
+    seg = tcp_seg(VIC, GW, 51000, 80, 1, 1, 0x18, http)
+    recs.append(pcap_record(ts, 5000, eth(MAC_ATK, MAC_VIC, ip_hdr(VIC, GW, 6, seg, ident))))
+    write_pcap("net9.pcap", recs)
+
+
+# ---------------------------------------------------------------------------
+# M6 加密流量（防禦向）— net10：手拆 TLS ClientHello（record→handshake→extensions）
+# ---------------------------------------------------------------------------
+def make_net10():
+    FLAG = b"NETLAB{tls_clienthello_extensions}"
+    def ext(etype, data):
+        return struct.pack("!HH", etype, len(data)) + data
+    # SNI extension（0x0000）
+    name = b"portal.lab"
+    sni_entry = b"\x00" + struct.pack("!H", len(name)) + name      # type host_name + len + name
+    sni_data = struct.pack("!H", len(sni_entry)) + sni_entry        # server_name_list
+    exts = ext(0x0000, sni_data)
+    exts += ext(0x000a, struct.pack("!HHHH", 4, 0x001d, 0x0017, 0x0018))  # supported_groups
+    exts += ext(0xFF01, FLAG)                                       # 廠商 extension：放 flag
+    ciphers = struct.pack("!HHHH", 0x1301, 0x1302, 0xC02F, 0xC030)  # 4 套件
+    body = (b"\x03\x03" + b"\xAA" * 32            # client_version + random
+            + b"\x00"                             # session_id 長度 0
+            + struct.pack("!H", len(ciphers)) + ciphers
+            + b"\x01\x00"                          # compression: 1 個, null
+            + struct.pack("!H", len(exts)) + exts)
+    hs = b"\x01" + struct.pack("!I", len(body))[1:] + body          # handshake type 1 + 3-byte len
+    record = b"\x16\x03\x03" + struct.pack("!H", len(hs)) + hs      # record: type22 + ver + len
+    client, server = "10.6.6.20", "93.184.216.34"
+    seg = tcp_seg(client, server, 52000, 443, 1, 1, 0x18, record)
+    rec = pcap_record(1700006000, 0, eth(MAC_B, MAC_A, ip_hdr(client, server, 6, seg, 10000)))
+    write_pcap("net10.pcap", [rec])
+
+
 if __name__ == "__main__":
-    print("Generating packet-dissection & protocol-RE labs into pcaps/ ...")
+    print("Generating network-track labs into pcaps/ ...")
     make_net1()
     make_net2()
     make_net3()
     make_net4()
     make_net5()
     make_net6()
+    make_net7()
+    make_net8()
+    make_net9()
+    make_net10()
     print("Done. 練習時只看 pcaps/，別讀這支產生器（它含答案）。")
