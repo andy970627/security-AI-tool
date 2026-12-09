@@ -178,6 +178,22 @@
 | 遊戲安全與反作弊 | ✅ | [`tools/game-security.md`](tools/game-security.md) | Software Security |
 | OSINT 深化（SOCMINT/地理定位/影像鑑識） | ✅ | [`tools/osint.md`](tools/osint.md)（深化節） | Security Operations |
 
+## 十二、歷屆最難題重解 × 競賽解題 SOP（✅）
+
+> 各大賽公認最難題的手法拆解＋可直接改用的本機重現解題骨架，配套完整競賽作戰流程。
+
+| 能力 | 狀態 | 檔案 | CyBOK 領域 |
+|---|---|---|---|
+| 歷屆最難題重解（總表＋圖例＋官方題源） | ✅ | [`ctf/hardest/README.md`](ctf/hardest/README.md) | Software/Crypto/Forensics |
+| Crypto 最難題（Håstad/Franklin-Reiter/ECDSA nonce/HNP-LLL，本機重現） | ✅ | [`ctf/hardest/crypto.md`](ctf/hardest/crypto.md) | Cryptography |
+| Reverse 最難題（Flare-On 式 VM，binary→z3，本機重現） | ✅ | [`ctf/hardest/reverse.md`](ctf/hardest/reverse.md) | Software Security |
+| Pwn 最難題（leak→ret2libc ROP，本機重現） | ✅ | [`ctf/hardest/pwn.md`](ctf/hardest/pwn.md) | Software Security |
+| Web 最難題（blind SQLi 等，本機重現） | ✅ | [`ctf/hardest/web.md`](ctf/hardest/web.md) | Web & Mobile Security |
+| Forensics 最難題（DNS exfil/LSB，本機重現） | ✅ | [`ctf/hardest/forensics.md`](ctf/hardest/forensics.md) | Forensics |
+| Misc 最難題（pyjail 逃逸，本機重現） | ✅ | [`ctf/hardest/misc.md`](ctf/hardest/misc.md) | Software Security |
+| 本機重現解題骨架（6 類 8 題，一鍵重跑 PASS=8） | ✅ | [`ctf/hardest/repro/`](ctf/hardest/repro/) | — |
+| 競賽解題 SOP（賽前→分題→打法→卡關→分工→覆盤） | ✅ | [`sop/competition-solving-sop.md`](sop/competition-solving-sop.md) | — |
+
 ## 怎麼讀這張表 / How to use
 - 要備某個賽：看「競賽對應」欄挑檔。神盾盃特別補 AI/LLM 與 OT/ICS。
 - 要補能力：⏳ 的就是還沒做的，依優先序逐批建。

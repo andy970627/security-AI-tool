@@ -16,6 +16,7 @@ SOP（Standard Operating Procedure）= 遇到某類情境時「**先做什麼、
 | 程式分析技術 | [`program-analysis-techniques.md`](program-analysis-techniques.md) | 污點/符號執行/fuzzing/diffing/LLM 怎麼選 |
 | 攔封包 SOP | [`packet-capture-sop.md`](packet-capture-sop.md) | 要抓/分析網路流量 |
 | CTF 解題流程 | [`ctf-playbook.md`](ctf-playbook.md) | 比賽當下的節奏與賽後整理 |
+| 競賽解題 SOP（完整） | [`competition-solving-sop.md`](competition-solving-sop.md) | 一場 CTF 從賽前準備→分題→各類別打法→卡關判斷→分工→覆盤 |
 | 事件回應 IR | [`dfir-sop.md`](dfir-sop.md) | 被駭後的查證與善後（NIST 800-61 r3） |
 | 惡意程式分析 | [`malware-analysis-sop.md`](malware-analysis-sop.md) | 拿到可疑樣本的分析流程 |
 | OT/ICS 評估 | [`ot-ics-sop.md`](ot-ics-sop.md) | 工控系統的保守評估流程 |

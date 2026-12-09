@@ -6,7 +6,8 @@
 
 | 我要… | 走這條 |
 |---|---|
-| 打一場 CTF | [攻方鏈](#攻方鏈--offense) 的對應題型＋[`sop/ctf-playbook.md`](sop/ctf-playbook.md) |
+| 打一場 CTF | [攻方鏈](#攻方鏈--offense) 的對應題型＋[`sop/ctf-playbook.md`](sop/ctf-playbook.md)（完整作戰流程 [`sop/competition-solving-sop.md`](sop/competition-solving-sop.md)） |
+| 練歷屆最難題 | [`ctf/hardest/`](ctf/hardest/)（6 類最難題手法＋本機重現解題骨架） |
 | 做一次授權滲透測試 | [攻方鏈](#攻方鏈--offense) 全流程 |
 | 逆向一個程式 / app 找漏洞 | [逆向/分析鏈](#逆向分析鏈--reverse--analysis) |
 | 防守 / 被駭後處理 | [守方鏈](#守方鏈--defense) |

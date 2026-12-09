@@ -1,6 +1,6 @@
 # CTF 解題流程 / CTF Playbook
 
-比賽當下的節奏，與賽後整理。題型工具見 [`../ctf/`](../ctf/)。
+比賽當下的節奏，與賽後整理。題型工具見 [`../ctf/`](../ctf/)。完整作戰流程（賽前準備、分題、各類別打法、卡關停損、團隊分工、覆盤）見 [`competition-solving-sop.md`](competition-solving-sop.md)；各類別最難題手法與本機重現見 [`../ctf/hardest/`](../ctf/hardest/)。
 
 ## 賽前 / Before
 

@@ -1,0 +1,14 @@
+# 本地生成物：皆由各腳本自建，勿入庫（對稱 labs/re 的做法）
+reverse/vmcrackme
+reverse/gen_target
+reverse/target_data.c
+pwn/vuln
+pwn/flag
+forensics/*.pcap
+forensics/*.png
+misc/flag.txt
+RESULTS.txt
+__pycache__/
+*.pyc
+
+pwn/core
