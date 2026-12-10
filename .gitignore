@@ -34,3 +34,7 @@ secrets*
 flags.txt
 solves/
 writeups-private/
+
+# challenge-forge：建題產物由 build.py 現場生成，不進 repo
+challenge-forge/challenges/*/dist/
+__pycache__/

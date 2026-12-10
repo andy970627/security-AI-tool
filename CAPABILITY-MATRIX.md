@@ -178,6 +178,18 @@
 | 遊戲安全與反作弊 | ✅ | [`tools/game-security.md`](tools/game-security.md) | Software Security |
 | OSINT 深化（SOCMINT/地理定位/影像鑑識） | ✅ | [`tools/osint.md`](tools/osint.md)（深化節） | Security Operations |
 
+## 出題設計與自製題庫（challenge-forge，✅ 第 1 批）
+
+> 把 picoCTF、OverTheWire、PortSwigger Web Security Academy、弱點靶機、DVWA 的出題手法整理成指南，並照指南做自製題庫；每題附解題 SOP 與出題設計說明，`run_all.sh` 隨機 flag 多輪驗證。
+
+| 能力 | 狀態 | 檔案 | 競賽對應 |
+|---|---|---|---|
+| 出題設計指南（流程、L1–L5 對照、五平台手法、驗收清單、壞題型） | ✅ | [`challenge-forge/DESIGN-GUIDE.md`](challenge-forge/DESIGN-GUIDE.md) | 出題、辦校內賽 |
+| 出題範本 | ✅ | [`challenge-forge/TEMPLATE.md`](challenge-forge/TEMPLATE.md) | 出題 |
+| 自製題庫 L1–L3 共 10 題（Misc/Forensics/Web×3/Reverse/Crypto×2/Pwn/General） | ✅ | [`challenge-forge/challenges/`](challenge-forge/challenges/) | picoCTF、AIS3 pre-exam、My First CTF |
+| 自製題庫 L4–L5、靶機型題目 | ⏳ 第 2 批 | [`challenge-forge/README.md`](challenge-forge/README.md) | — |
+| picoGym 線上題解題紀錄 | ⏳ 等連線方式 | [`challenge-forge/README.md`](challenge-forge/README.md) | picoCTF |
+
 ## 怎麼讀這張表 / How to use
 - 要備某個賽：看「競賽對應」欄挑檔。神盾盃特別補 AI/LLM 與 OT/ICS。
 - 要補能力：⏳ 的就是還沒做的，依優先序逐批建。

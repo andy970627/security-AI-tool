@@ -12,6 +12,8 @@
 | 防守 / 被駭後處理 | [守方鏈](#守方鏈--defense) |
 | 驗證自己組織的防線 | [`enterprise/attack-testing.md`](enterprise/attack-testing.md)（紫隊/BAS） |
 | 備某個競賽 | [`exams/knowledge-tool-map.md`](exams/knowledge-tool-map.md) |
+| 自己出 CTF 題／學出題手法 | [`challenge-forge/DESIGN-GUIDE.md`](challenge-forge/DESIGN-GUIDE.md)（picoCTF／OverTheWire／PortSwigger／靶機／DVWA 手法） |
+| 由淺到深刷自製題（每題附 SOP） | [`challenge-forge/README.md`](challenge-forge/README.md) |
 | 多人／多角色分工（紅/藍/紫隊、指揮） | [角色分工](#角色分工--roles)＋[`roles/README.md`](roles/README.md) |
 
 ---

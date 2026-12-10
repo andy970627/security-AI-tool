@@ -45,6 +45,7 @@ python3 -m pip install pwntools requests pycryptodome
 | 平台 | 取向 |
 |---|---|
 | [picoCTF](https://picoctf.org/) | 新手最佳起點 |
+| [本庫自製題 challenge-forge](../challenge-forge/README.md) | 由淺到深、每題附 SOP 與出題說明，可本機重現 |
 | [OverTheWire](https://overthewire.org/wargames/) | Linux / 基礎 wargame |
 | [pwnable.tw](https://pwnable.tw/) · [pwnable.kr](http://pwnable.kr/) | Pwn 專練 |
 | [HackTheBox](https://www.hackthebox.com/) · [TryHackMe](https://tryhackme.com/) | 滲透 / 機器 |
