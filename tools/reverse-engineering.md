@@ -45,7 +45,7 @@
 |---|---|---|
 | **Qiling** | OS 感知二進位模擬框架（跑韌體/樣本、hook syscall） | [github](https://github.com/qilingframework/qiling) |
 | **Unicorn** | 輕量 CPU 模擬引擎 | [unicorn-engine.org](https://www.unicorn-engine.org/) |
-| **Capstone / Keystone** | 反組譯 / 組譯框架（工具鏈底層） | [Capstone](https://www.capstone-engine.org/) · [Keystone](https://www.keystone-engine.org/) |
+| **Capstone / Keystone** | 反組譯 / 組譯框架（工具鏈底層） | [Capstone](https://www.capstone-engine.org/) · [Keystone](https://github.com/keystone-engine/keystone)（⚠ 原官網網域已被轉向賭博網站，勿點；改用 GitHub） |
 
 ## 比對 / n-day Diffing
 
@@ -76,7 +76,7 @@
 | **MobSF** | 行動 App 自動化靜/動態分析 | [github](https://github.com/MobSF/Mobile-Security-Framework-MobSF) |
 | **JEB** | Android（Dalvik＋native）深度分析（商用，社群版免費） | [pnfsoftware.com](https://www.pnfsoftware.com/jeb/) |
 | **frida-ios-dump** | 從越獄機 dump 解密 IPA | [github](https://github.com/AloneMonkey/frida-ios-dump) |
-| **class-dump / dsdump** | 抽 Obj-C/Swift 類別資訊 | [class-dump](https://github.com/nygard/class-dump) · [dsdump](https://github.com/DerekSelander/dsdump) |
+| **class-dump / dsdump / ipsw** | 抽 Obj-C/Swift 類別資訊 | [class-dump](https://github.com/nygard/class-dump) · [dsdump](https://github.com/DerekSelander/dsdump)（⚠ 已封存，作者建議改用 ipsw） · [ipsw](https://github.com/blacktop/ipsw)（`ipsw class-dump` / `ipsw swift-dump`） |
 | **binwalk** | 韌體抽取（v3 Rust 重寫；Kali 套件 `binwalk3`） | [github](https://github.com/ReFirmLabs/binwalk) |
 
 ## LLM 輔助 / LLM-assisted（務必人工覆核）

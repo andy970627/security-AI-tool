@@ -43,5 +43,5 @@
 
 ## 深入 / Go deeper
 
-- [RTL-SDR 教學](https://www.rtl-sdr.com/rtl-sdr-tutorials/)
+- [RTL-SDR 快速上手指南](https://www.rtl-sdr.com/rtl-sdr-quick-start-guide/)
 - [GNU Radio 教學](https://wiki.gnuradio.org/index.php/Tutorials)
