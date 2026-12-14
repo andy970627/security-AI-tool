@@ -36,7 +36,7 @@
 | **nuclei** | 模板化已知弱點掃描 | [github](https://github.com/projectdiscovery/nuclei) |
 | **nikto** | Web 伺服器弱點掃描 | [github](https://github.com/sullo/nikto) |
 | **wpscan** | WordPress 專用 | [wpscan.com](https://wpscan.com/) |
-| **Wapiti / Arachni** | 黑箱 Web 掃描 | [Wapiti](https://wapiti-scanner.github.io/) · [Arachni](https://www.arachni-scanner.com/) |
+| **Wapiti / Arachni** | 黑箱 Web 掃描 | [Wapiti](https://wapiti-scanner.github.io/) · [Arachni](https://github.com/Arachni/arachni)（⚠ 已封存停止開發，僅作參考） |
 
 ## 深入 / Go deeper
 

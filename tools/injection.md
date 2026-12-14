@@ -19,7 +19,7 @@
 |---|---|---|
 | **sqlmap** | 自動化 SQLi（枚舉、dump、取 shell） | [github](https://github.com/sqlmapproject/sqlmap) |
 | **commix** | 自動化命令注入 | [github](https://github.com/commixproject/commix) |
-| **tplmap** | 自動化 SSTI | [github](https://github.com/epinna/tplmap) |
+| **SSTImap**（tplmap 後繼） | 自動化 SSTI 偵測與利用 | [github](https://github.com/vladko312/SSTImap) · 舊版 [tplmap](https://github.com/epinna/tplmap)（⚠ 作者已聲明停止維護） |
 | **NoSQLMap** | NoSQL 注入 | [github](https://github.com/codingo/NoSQLMap) |
 | **Burp Suite** | 手動測試/驗證各類注入 | [portswigger](https://portswigger.net/burp) |
 | **PayloadsAllTheThings** | 各類注入 payload 字典 | [github](https://github.com/swisskyrepo/PayloadsAllTheThings) |

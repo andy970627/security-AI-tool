@@ -25,7 +25,7 @@
 | 工具 | 用途 | 連結 |
 |---|---|---|
 | **deepce** | 容器逃逸列舉（授權/自有） | [github](https://github.com/stealthcopter/deepce) |
-| **amicontained** | 偵測所在容器的限制 | [github](https://github.com/genuinetools/amicontained) |
+| **amicontained / CDK** | 偵測所在容器的限制 | [amicontained](https://github.com/genuinetools/amicontained)（⚠ 2020 後未更新） · [CDK](https://github.com/cdk-team/CDK)（持續維護，涵蓋 Docker/K8s/containerd） |
 | **Falco** | 執行期異常偵測（防守） | [github](https://github.com/falcosecurity/falco) |
 
 ## SOP（自有環境）

@@ -31,7 +31,7 @@
 |---|---|---|
 | **Sysinternals** | Process Explorer/Monitor、Autoruns（Windows） | [docs](https://learn.microsoft.com/sysinternals/) |
 | **WinDbg** | Windows 核心/使用者態除錯 | [docs](https://learn.microsoft.com/windows-hardware/drivers/debugger/) |
-| **ETW Explorer / SilkETW** | 看 ETW 遙測 | [github](https://github.com/mandiant/SilkETW) |
+| **ETW Explorer / SilkETW** | 看 ETW 遙測 | [github](https://github.com/mandiant/SilkETW)（⚠ 已封存，仍可用但不再更新） |
 | **objective-see 工具** | macOS 監控（KnockKnock、BlockBlock） | [objective-see.org](https://objective-see.org/) |
 
 ## 深入 / Go deeper
